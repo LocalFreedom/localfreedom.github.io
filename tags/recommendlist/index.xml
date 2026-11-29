@@ -6,7 +6,441 @@
         <description>Recent content in RecommendList on 局域自由博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Thu, 04 Jun 2026 12:12:56 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/tags/recommendlist/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 29 Nov 2026 06:11:24 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/tags/recommendlist/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Lineage OS 环境指南</title>
+        <link>https://localfreedom.pages.dev/p/lineage-os-%E7%8E%AF%E5%A2%83%E6%8C%87%E5%8D%97/</link>
+        <pubDate>Sun, 29 Nov 2026 06:11:24 +0000</pubDate>
+        
+        <guid>https://localfreedom.pages.dev/p/lineage-os-%E7%8E%AF%E5%A2%83%E6%8C%87%E5%8D%97/</guid>
+        <description>&lt;img src="https://localfreedom.pages.dev/img/lineageos-icons.webp" alt="Featured image of post Lineage OS 环境指南" /&gt;&lt;p&gt;不断作恶的Google坚持在2027年推行其开发者认证计划，为了捍卫我们自由选择的权利，需要滋养开源友好的生态。
+本文介绍最著名适配最广泛的 Android 自由替代品 &lt;a class=&#34;link&#34; href=&#34;https://lineageos.org/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Lineage OS&lt;/a&gt;，提供一份指南便于大家迁移到自由软件生态中来，摆脱在线监控，遏制 Google 的垄断企图。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;安装 Lineage OS 不同设备不同人流程不同，本文介绍安装好系统后通用的应用搭配。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;设定&#34;&gt;设定
+&lt;/h2&gt;&lt;p&gt;下列参考项按操作介面从下方至上方给出，主要便于开发者模式等不必折返操作，同时把风险最高的网络操作留在最后。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Accounts and backup
+&lt;ul&gt;
+&lt;li&gt;Auto-sync personal data 停用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;About phone
+&lt;ul&gt;
+&lt;li&gt;Device name: 建议修改并匿名化&lt;/li&gt;
+&lt;li&gt;检查 IMEI 信息是否正常&lt;/li&gt;
+&lt;li&gt;点击&lt;code&gt;Build number&lt;/code&gt;7次开启开发者模式&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;System
+&lt;ul&gt;
+&lt;li&gt;System updates
+&lt;ul&gt;
+&lt;li&gt;System local preferences
+&lt;ul&gt;
+&lt;li&gt;Background sync 停用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Status bar
+&lt;ul&gt;
+&lt;li&gt;Network traffic monitor 启用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Developer options
+&lt;ul&gt;
+&lt;li&gt;Automatic system updates 停用&lt;/li&gt;
+&lt;li&gt;USB debugging 启用&lt;/li&gt;
+&lt;li&gt;Rooted debugging 启用&lt;/li&gt;
+&lt;li&gt;Disable adb authorization timeout 启用&lt;/li&gt;
+&lt;li&gt;Wi-Fi non-persistent MAC randomization 启用&lt;/li&gt;
+&lt;li&gt;Mobile data always active 停用&lt;/li&gt;
+&lt;li&gt;Bluetooth -&amp;gt; Show Bluetooth devices without names 启用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Display
+&lt;ul&gt;
+&lt;li&gt;Screen timeout&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Network &amp;amp; Internet
+&lt;ul&gt;
+&lt;li&gt;Internet -&amp;gt; Wi-Fi
+- 选择要连接的WiFi展开高级选项
+- Privacy
+- Use randomized MAC
+- Send device name 停用&lt;/li&gt;
+&lt;li&gt;SIMs
+&lt;ul&gt;
+&lt;li&gt;如果通话或上网有问题，记下参数后尝试恢复预设。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Hotspot &amp;amp; tethering
+&lt;ul&gt;
+&lt;li&gt;Use VPN for connected devices 启用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;google框架&#34;&gt;Google框架
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://microg.org/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;microG&lt;/a&gt;是来自德国的GMS替代品，由3个APP实现GoogleAPI的替代，以支援需要Google框架的APP。
+如果在安装系统时侧载了其他Gapps(如NikGapps)，会冲突而无法安装microG。&lt;/p&gt;
+&lt;h3 id=&#34;安装apk&#34;&gt;安装apk
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;com.android.vending 正常安装&lt;/li&gt;
+&lt;li&gt;com.google.android.gms 正常安装&lt;/li&gt;
+&lt;li&gt;com.google.android.gsf 提示不兼容&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;设定-1&#34;&gt;设定
+&lt;/h3&gt;&lt;p&gt;桌面上会出现 &lt;code&gt;microG Settings&lt;/code&gt; 的图示。
+默认各项功能大多都是关的，再检查一下全关闭，尽量减轻对Google的依赖。
+需要什么各位酌情启用。&lt;/p&gt;
+&lt;h2 id=&#34;应用&#34;&gt;应用
+&lt;/h2&gt;&lt;p&gt;本部分列出推荐的APP，及必要操作设定参考。
+&lt;a class=&#34;link&#34; href=&#34;https://f-droid.org/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;F-droid&lt;/a&gt; 是一个隐私友好、尊重消费者权利的应用商店，维系摆脱Google的自由选择权利的开源生态，应用优先选择在其官方商店上架的，默认通过它安装。
+当然按本博客宗旨，更推荐准备好apk离线安装构建基础环境的APP，在 F-droid 网站就可以直接检索下载apk。
+本部分列出的APP如果有 F-droid 版本，都使用其上的英文名称。&lt;/p&gt;
+&lt;h3 id=&#34;构建基础环境&#34;&gt;构建基础环境
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://f-droid.org/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;F-droid&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;存储库
+&lt;ul&gt;
+&lt;li&gt;选择合适的官方镜像，有些镜像更新缓慢可以去掉。&lt;/li&gt;
+&lt;li&gt;最下方 Settings 开启显示已存档应用和应用的过时版本&lt;/li&gt;
+&lt;li&gt;首次更新后会多出官方镜像&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;设定
+&lt;ul&gt;
+&lt;li&gt;Check for updates 停用&lt;/li&gt;
+&lt;li&gt;Automatically install updates 停用&lt;/li&gt;
+&lt;li&gt;Download mirror selection 优先别国&lt;/li&gt;
+&lt;li&gt;Use DNS cache 启用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;从2.x.x版本开始在 &lt;code&gt;My apps&lt;/code&gt; 页右上角检查更新，下拉刷新应该也有效。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://f-droid.org/en/packages/org.fcitx.fcitx5.android/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Fcitx5&lt;/a&gt; 小企鹅输入法
+&lt;ul&gt;
+&lt;li&gt;自带键盘没有中文输入&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://f-droid.org/en/packages/net.typeblog.shelter/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Shelter&lt;/a&gt; 工作资料
+&lt;ul&gt;
+&lt;li&gt;启用文件穿梭&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://localfreedom.pages.dev/p/android-%E8%87%AA%E5%B8%A6%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%B7%A5%E4%BD%9C%E8%B5%84%E6%96%99%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/&#34; &gt;Android 自带虚拟机——工作资料入门指南&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://f-droid.org/en/packages/com.termux/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Termux&lt;/a&gt; 终端
+&lt;ul&gt;
+&lt;li&gt;镜像源
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;deb https://ftp.agdsn.de/termux/termux-main/ stable main
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;基本设定
+&lt;ul&gt;
+&lt;li&gt;更新 &lt;code&gt;apt update&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;申请储存权限并创建链接 &lt;code&gt;termux-setup-storage&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;安装必要元件
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;apt install bash-completion netcat-openbsd
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;SSH服务
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;apt install openssh	&lt;span class=&#34;c1&#34;&gt;# 安装&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;ifconfig	&lt;span class=&#34;c1&#34;&gt;# 查看IP&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;whoami	&lt;span class=&#34;c1&#34;&gt;# 查看用户名如u0_a208&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;passwd	&lt;span class=&#34;c1&#34;&gt;# 设置密码&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;nano ../usr/etc/sshd_config	&lt;span class=&#34;c1&#34;&gt;# 配置SSH服务(默认8022)&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sshd	&lt;span class=&#34;c1&#34;&gt;# 运行&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;ssh -p &lt;span class=&#34;m&#34;&gt;8022&lt;/span&gt; u0_a208@IP
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;插件
+&lt;ul&gt;
+&lt;li&gt;Termux-API
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;apt install termux-api&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;其他
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;apt install python&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Acode 文本编辑器
+&lt;ul&gt;
+&lt;li&gt;设定-编辑器设定-使用Tab缩排&lt;/li&gt;
+&lt;li&gt;在打开或保存的档案浏览器界面右上角加号可以选择并添加可访问的路径&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Fennec F-Droid 浏览器 (&lt;a class=&#34;link&#34; href=&#34;https://ftp.mozilla.org/pub/fenix/releases/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Firefox官方&lt;/a&gt;不在F-droid)
+&lt;ul&gt;
+&lt;li&gt;自带浏览器功能太弱，直接停用，改此为预设。&lt;/li&gt;
+&lt;li&gt;Settings
+&lt;ul&gt;
+&lt;li&gt;预设搜索引擎 DuckDuckGo&lt;/li&gt;
+&lt;li&gt;Show search suggestions 停用&lt;/li&gt;
+&lt;li&gt;HTTPS-Only模式 启用&lt;/li&gt;
+&lt;li&gt;DNS over HTTPS 推荐https://1.1.1.1/dns-query&lt;/li&gt;
+&lt;li&gt;Enhanced Tracking Protection: Strict&lt;/li&gt;
+&lt;li&gt;Delete browsing data on quit&lt;/li&gt;
+&lt;li&gt;Notifications 允许&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Extensions
+&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://localfreedom.pages.dev/p/firefox%E6%B5%8F%E8%A7%88%E5%99%A8%E7%A6%BB%E7%BA%BF%E4%BD%BF%E7%94%A8%E6%89%A9%E5%B1%95%E6%8E%A8%E8%8D%90/&#34; &gt;Firefox浏览器离线使用扩展推荐&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Bookmarks
+&lt;ul&gt;
+&lt;li&gt;目前不能手动调顺序&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Exclave 代理
+&lt;ul&gt;
+&lt;li&gt;设定不自动连接、显示直连速度、启用IPv6路由。
+&lt;ul&gt;
+&lt;li&gt;记下SOCKS5代理端口&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;添加家庭网关。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/RikkaApps/Shizuku/releases&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Shizuku&lt;/a&gt;
+&lt;ul&gt;
+&lt;li&gt;尚未上架 F-droid 官方商店&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;集成实用工具&#34;&gt;集成实用工具
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;Scrambled Exif 分享时去除图片额外信息&lt;/li&gt;
+&lt;li&gt;Save Locally 将仅能分享的资料转存本地&lt;/li&gt;
+&lt;li&gt;SecScanQR 扫描二维码并导出记录为json&lt;/li&gt;
+&lt;li&gt;Ruler(SECUSO) 把手机作为尺子
+&lt;ul&gt;
+&lt;li&gt;长度校准&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;App Manager 了解分析APP&lt;/li&gt;
+&lt;li&gt;LibreOffice Viewer 查看Office文档&lt;/li&gt;
+&lt;li&gt;Share via HTTP 分享本机文档&lt;/li&gt;
+&lt;li&gt;NFCGate&lt;/li&gt;
+&lt;li&gt;Hail 后台管理
+&lt;ul&gt;
+&lt;li&gt;Shizuku授权&lt;/li&gt;
+&lt;li&gt;设定
+&lt;ul&gt;
+&lt;li&gt;工作模式 强行停止&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;将第三方应用及时添加到批量冻结列表&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Aves 相册&lt;/li&gt;
+&lt;li&gt;ConnectBot 远程连线客户端&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;完善主体功能&#34;&gt;完善主体功能
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;完善 F-droid 商店
+&lt;ul&gt;
+&lt;li&gt;添加 GuardianProject 仓库，用以更新隐私保护神器tor系列APP。&lt;/li&gt;
+&lt;li&gt;添加 KaliNetHunter 仓库，由于其更新缓慢且支持手机型号少，建议停用。&lt;/li&gt;
+&lt;li&gt;添加 IzzyOnDroid 仓库并仅保留镜像 &lt;a class=&#34;link&#34; href=&#34;https://packages.codeberg.org/fdroid/repo?fingerprint=3BF0D6ABFEAE2F401707B6D966BE743BF0EEE49C2561B9BA39073711F628937A&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://packages.codeberg.org/fdroid/repo?fingerprint=3BF0D6ABFEAE2F401707B6D966BE743BF0EEE49C2561B9BA39073711F628937A&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;如果之前Google框架选择的microG，添加&lt;a class=&#34;link&#34; href=&#34;https://fdroid.link/#https://repo.microg.org/fdroid/repo?fingerprint=9BD06727E62796C0130EB6DAB39B73157451582CBD138E86C468ACC395D14165&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;对应仓库&lt;/a&gt;，用以更新Google框架。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Aurora Store GooglePlay开源免登陆渠道&lt;/li&gt;
+&lt;li&gt;Obtainium 追踪独立更新源
+&lt;ul&gt;
+&lt;li&gt;Settings -&amp;gt; Updates -&amp;gt; Background checks: Manual only&lt;/li&gt;
+&lt;li&gt;追踪 Shizuku&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Tor Browser for Android
+&lt;ul&gt;
+&lt;li&gt;搜索预设 Startpage(.onion)&lt;/li&gt;
+&lt;li&gt;Security Level: Safer&lt;/li&gt;
+&lt;li&gt;书签&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;del&gt;Orbot Tor的代理和VPN (太久没更新了)&lt;/del&gt;&lt;/li&gt;
+&lt;li&gt;Thunderbird 电子邮箱
+&lt;ul&gt;
+&lt;li&gt;General settings
+&lt;ul&gt;
+&lt;li&gt;Network -&amp;gt; Background sync 停用&lt;/li&gt;
+&lt;li&gt;Privacy -&amp;gt; Hide mail client 启用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Account
+&lt;ul&gt;
+&lt;li&gt;Fetching mail -&amp;gt; Local folder size : all messages&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Joplin 笔记
+&lt;ul&gt;
+&lt;li&gt;Sync
+&lt;ul&gt;
+&lt;li&gt;File System&lt;/li&gt;
+&lt;li&gt;Path&lt;/li&gt;
+&lt;li&gt;间隔 停用&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;syncthing 同步
+&lt;ul&gt;
+&lt;li&gt;Settings
+&lt;ul&gt;
+&lt;li&gt;Run Conditions 仅WiFi和飞行模式&lt;/li&gt;
+&lt;li&gt;Syncthing Options 只使用本地发现&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;KeePassDX 密码管理器&lt;/li&gt;
+&lt;li&gt;Aegis 2FA认证&lt;/li&gt;
+&lt;li&gt;&lt;del&gt;Maid 人工智能大模型本机运行 (后期F-droid版本不再更新)&lt;/del&gt;&lt;/li&gt;
+&lt;li&gt;OsmAnd~ 离线地图导航&lt;/li&gt;
+&lt;li&gt;LxReader 隐私友好的简便电子书阅读&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;开展前沿测试&#34;&gt;开展前沿测试
+&lt;/h3&gt;&lt;p&gt;使用开源系统的乐趣在于折腾，良好的生态需要每一位参与者贡献。
+在LineageOS使用中，当然也很方便的体验测试各种APP，希望更多人能赞助，建议，甚至开发专用应用的替代品。
+下面列出的应用抛砖引玉。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;硬件环境测试类
+&lt;ul&gt;
+&lt;li&gt;无线信号分析 WiFiAnalyse&lt;/li&gt;
+&lt;li&gt;卫星信号分析 GPSTest&lt;/li&gt;
+&lt;li&gt;网络联通性测试报告 OONI Probe&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;优化完善选型类
+&lt;ul&gt;
+&lt;li&gt;音乐播放器(支持lrc歌词) Phonograph Plus&lt;/li&gt;
+&lt;li&gt;流媒体客户端(含Bilibili) PipePipe&lt;/li&gt;
+&lt;li&gt;在线音乐 Spotube&lt;/li&gt;
+&lt;li&gt;开源通信平台 Jami&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;专有热门应用类
+&lt;ul&gt;
+&lt;li&gt;Discord&lt;/li&gt;
+&lt;li&gt;Telegram&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;加密货币
+&lt;ul&gt;
+&lt;li&gt;BTC钱包 Electrum&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;游戏类&lt;/li&gt;
+&lt;li&gt;AI类
+&lt;ul&gt;
+&lt;li&gt;PocketPal&lt;/li&gt;
+&lt;li&gt;Google AI Edge Gellary&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;黑客工具
+&lt;ul&gt;
+&lt;li&gt;NetHunter&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;捍卫离线自由&#34;&gt;捍卫离线自由
+&lt;/h3&gt;&lt;p&gt;LineageOS 暂时没有统一设定应用能否联网的地方。
+长按应用图示-&amp;gt;&lt;code&gt;App info&lt;/code&gt;-&amp;gt;&lt;code&gt;Mobile data usage&lt;/code&gt; 中可以设定是否允许数据访问，是否允许后台流量等，建议将无需联网的应用在此禁止网络访问。&lt;/p&gt;
+&lt;h2 id=&#34;迁入数据&#34;&gt;迁入数据
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;笔记&lt;/li&gt;
+&lt;li&gt;电子书
+&lt;ul&gt;
+&lt;li&gt;由Syncthing同步&lt;/li&gt;
+&lt;li&gt;USB导入&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;音乐
+&lt;ul&gt;
+&lt;li&gt;USB复制&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;照片/视频
+&lt;ul&gt;
+&lt;li&gt;由Syncthing同步&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;密码
+&lt;ul&gt;
+&lt;li&gt;KeePassXD数据库迁移&lt;/li&gt;
+&lt;li&gt;Aegis数据库迁移&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;AI
+&lt;ul&gt;
+&lt;li&gt;USB复制&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;屏幕布局&#34;&gt;屏幕布局
+&lt;/h2&gt;&lt;p&gt;比较尴尬的是新安装的APP优先出现在靠前的空位。&lt;/p&gt;
+&lt;p&gt;屏幕上划的APP抽屉不能自定义顺序，建议根据APP在环境的层级和用途将所有非系统自带APP手动放到各个屏幕。&lt;/p&gt;
+</description>
+        </item>
+        <item>
         <title>E-book 资源站分享</title>
         <link>https://localfreedom.pages.dev/p/e-book-%E8%B5%84%E6%BA%90%E7%AB%99%E5%88%86%E4%BA%AB/</link>
         <pubDate>Thu, 04 Jun 2026 12:12:56 +0000</pubDate>
