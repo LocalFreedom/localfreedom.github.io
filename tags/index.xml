@@ -6,7 +6,23 @@
         <description>Recent content in Tags on 局域自由博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Sun, 29 Nov 2026 06:11:24 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 04 Dec 2026 11:24:05 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Linux</title>
+        <link>https://localfreedom.pages.dev/tags/linux/</link>
+        <pubDate>Fri, 04 Dec 2026 11:24:05 +0000</pubDate>
+        
+        <guid>https://localfreedom.pages.dev/tags/linux/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Network</title>
+        <link>https://localfreedom.pages.dev/tags/network/</link>
+        <pubDate>Fri, 04 Dec 2026 11:24:05 +0000</pubDate>
+        
+        <guid>https://localfreedom.pages.dev/tags/network/</guid>
+        <description></description>
+        </item>
+        <item>
         <title>Android</title>
         <link>https://localfreedom.pages.dev/tags/android/</link>
         <pubDate>Sun, 29 Nov 2026 06:11:24 +0000</pubDate>
@@ -108,14 +124,6 @@
         <pubDate>Sun, 24 May 2026 06:21:48 +0000</pubDate>
         
         <guid>https://localfreedom.pages.dev/tags/codec/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Linux</title>
-        <link>https://localfreedom.pages.dev/tags/linux/</link>
-        <pubDate>Sun, 24 May 2026 06:21:48 +0000</pubDate>
-        
-        <guid>https://localfreedom.pages.dev/tags/linux/</guid>
         <description></description>
         </item>
         <item>
@@ -236,14 +244,6 @@
         <pubDate>Mon, 01 Dec 2025 11:06:21 +0000</pubDate>
         
         <guid>https://localfreedom.pages.dev/tags/sms/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Network</title>
-        <link>https://localfreedom.pages.dev/tags/network/</link>
-        <pubDate>Fri, 13 Jun 2025 13:04:09 +0000</pubDate>
-        
-        <guid>https://localfreedom.pages.dev/tags/network/</guid>
         <description></description>
         </item>
         <item>
