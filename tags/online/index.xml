@@ -6,7 +6,44 @@
         <description>Recent content in Online on 局域自由博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Wed, 19 Aug 2026 14:16:03 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/tags/online/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 06 Dec 2026 07:43:54 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/tags/online/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Browser 虚拟定位</title>
+        <link>https://localfreedom.pages.dev/p/browser-%E8%99%9A%E6%8B%9F%E5%AE%9A%E4%BD%8D/</link>
+        <pubDate>Sun, 06 Dec 2026 07:43:54 +0000</pubDate>
+        
+        <guid>https://localfreedom.pages.dev/p/browser-%E8%99%9A%E6%8B%9F%E5%AE%9A%E4%BD%8D/</guid>
+        <description>&lt;img src="https://localfreedom.pages.dev/img/change-browser-location.webp" alt="Featured image of post Browser 虚拟定位" /&gt;&lt;h2 id=&#34;浏览器的位置&#34;&gt;浏览器的位置
+&lt;/h2&gt;&lt;p&gt;网页应用在调用浏览器位置的时候，可以提供模拟值。
+判断客户浏览器位置可以通过IP和位置API结果两种方式，也可以两者交叉验证。&lt;/p&gt;
+&lt;p&gt;修改IP通常采用代理或VPN的手段，而API结果当然是可以自定义的。
+这里介绍如何自定义浏览器应网页请求返回的位置结果。&lt;/p&gt;
+&lt;h2 id=&#34;firefox&#34;&gt;Firefox
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;从85到153及之后版本尚没有直接设定选项需要进入 &lt;code&gt;about:config&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;搜索 &lt;code&gt;geo.&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;设定 &lt;code&gt;geo.enabled&lt;/code&gt; 为 &lt;code&gt;true&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;设定 &lt;code&gt;geo.provider.network.url&lt;/code&gt; 为response格式,如 &lt;code&gt;	data:application/json,{&amp;quot;location&amp;quot;: {&amp;quot;lat&amp;quot;: 51.5078, &amp;quot;lng&amp;quot;: -0.1278}, &amp;quot;accuracy&amp;quot;: 27000.0}&lt;/code&gt; 表示伦敦,lat是纬度,lng是经度。&lt;/li&gt;
+&lt;li&gt;可能需要重启浏览器生效&lt;/li&gt;
+&lt;li&gt;桌面版和移动端都有效&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;chrome&#34;&gt;Chrome
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;按&lt;code&gt;F12&lt;/code&gt;打开开发者工具&lt;/li&gt;
+&lt;li&gt;右上角的三个点展开菜单&lt;/li&gt;
+&lt;li&gt;More Tools -&amp;gt; Sensors&lt;/li&gt;
+&lt;li&gt;在 &lt;code&gt;Location&lt;/code&gt; 部分就可以设定经纬度了甚至还有预设的一些城市可选&lt;/li&gt;
+&lt;li&gt;还有 &lt;code&gt;Orientation&lt;/code&gt; 部分可以设定设备角度&lt;/li&gt;
+&lt;li&gt;桌面版和移动端都有效&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;参考&#34;&gt;参考
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;伦敦 {&amp;ldquo;lat&amp;rdquo;: 51.5078, &amp;ldquo;lng&amp;rdquo;: -0.1278}&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://superuser.com/questions/1447872/trying-to-fake-a-location-in-web-browser-via-tor-or-a-vpn-but-it-s-not-working&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://superuser.com/questions/1447872/trying-to-fake-a-location-in-web-browser-via-tor-or-a-vpn-but-it-s-not-working&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+        </item>
+        <item>
         <title>BTC闪电网络使用指南</title>
         <link>https://localfreedom.pages.dev/p/btc%E9%97%AA%E7%94%B5%E7%BD%91%E7%BB%9C%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/</link>
         <pubDate>Wed, 19 Aug 2026 14:16:03 +0000</pubDate>
