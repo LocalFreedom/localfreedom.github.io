@@ -6,7 +6,192 @@
         <description>Recent content on 局域自由博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Sun, 06 Dec 2026 07:43:54 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 10 Dec 2026 11:24:07 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>audio.cpp 最轻量的本地友好语音类LLM全面体验平台</title>
+        <link>https://localfreedom.pages.dev/p/audio.cpp-%E6%9C%80%E8%BD%BB%E9%87%8F%E7%9A%84%E6%9C%AC%E5%9C%B0%E5%8F%8B%E5%A5%BD%E8%AF%AD%E9%9F%B3%E7%B1%BBllm%E5%85%A8%E9%9D%A2%E4%BD%93%E9%AA%8C%E5%B9%B3%E5%8F%B0/</link>
+        <pubDate>Thu, 10 Dec 2026 11:24:07 +0000</pubDate>
+        
+        <guid>https://localfreedom.pages.dev/p/audio.cpp-%E6%9C%80%E8%BD%BB%E9%87%8F%E7%9A%84%E6%9C%AC%E5%9C%B0%E5%8F%8B%E5%A5%BD%E8%AF%AD%E9%9F%B3%E7%B1%BBllm%E5%85%A8%E9%9D%A2%E4%BD%93%E9%AA%8C%E5%B9%B3%E5%8F%B0/</guid>
+        <description>&lt;img src="https://localfreedom.pages.dev/img/audio.cpp-icon.png" alt="Featured image of post audio.cpp 最轻量的本地友好语音类LLM全面体验平台" /&gt;&lt;h2 id=&#34;简介&#34;&gt;简介
+&lt;/h2&gt;&lt;p&gt;ChatGPT以来，各种模态的AI大模型百花齐放。
+然而语音相关的AI工具却罕见通用推理工具，少数几个要么像 &lt;a class=&#34;link&#34; href=&#34;https://alternativeto.net/software/whisper-cpp/about/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;whisper.cpp&lt;/a&gt; 针对某系列模型，要么像 &lt;a class=&#34;link&#34; href=&#34;https://alternativeto.net/software/voicebox-studio/about/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;voicebox&lt;/a&gt; 强制(bug)联网，即使主打离线的 &lt;a class=&#34;link&#34; href=&#34;https://alternativeto.net/software/voicestudio/about/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;VoiceStudio&lt;/a&gt; 真要离线使用也各种受限毫不自由。
+各家模型的运行工具，更是一家一个样，互不兼容。&lt;/p&gt;
+&lt;p&gt;直到体验了 audio.cpp 终于实现了语音AI的离线自由，离线部署简便、轻量，预设几乎所有语音AI模型的推理支持，集成了友好的WebUI,适合体验评价各种语音模型。
+本文给出&lt;strong&gt;完全离线部署 audio.cpp 的指南&lt;/strong&gt;，帮读者实现语音AI的离线自由。&lt;/p&gt;
+&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/0xShug0/audio.cpp&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;audio.cpp&lt;/a&gt;是一个用C++编写的高性能音频大模型开源推理框架。
+其模仿 llama.cpp 采用 &lt;code&gt;ggml&lt;/code&gt; 格式的量化模型，但并不如 llama.cpp 功能广泛，更类似 whisper.cpp 的开源模型整合工具。
+audio.cpp 模仿 llama.cpp 提供了 WebUI,预设了常见音频处理方面的大模型的推理工作流，是清凉便捷测试主流音频AI模型的绝佳选择。&lt;/p&gt;
+&lt;h2 id=&#34;版本&#34;&gt;版本
+&lt;/h2&gt;&lt;p&gt;官方在Github提供每个版本的预编译二进制和每日更新的docker镜像。
+&lt;a class=&#34;link&#34; href=&#34;https://github.com/0xShug0/audio.cpp/releases&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Release页面&lt;/a&gt;可以按照版本号下载预编译程序，其中Linux版本基于Ubuntu26.04构建，依赖较新的glibc库。
+ghcr的镜像页面不能从仓库右边的列表直接访问，只有&lt;a class=&#34;link&#34; href=&#34;https://github.com/0xShug0/audio.cpp/blob/main/docs/docker.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Docker说明文档&lt;/a&gt;中提及了查询ghcr版本信息的&lt;a class=&#34;link&#34; href=&#34;https://github.com/0xShug0/audio.cpp/pkgs/container/audio.cpp/versions?filters%5Bversion_type%5D=tagged&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;链接&lt;/a&gt;。&lt;/p&gt;
+&lt;p&gt;docker镜像目前针对每种硬件发布滚动更新，版本细节可见&lt;a class=&#34;link&#34; href=&#34;https://github.com/0xShug0/audio.cpp/blob/main/.github/workflows/docker.yml&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Github Workflow&lt;/a&gt;。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;full-cpu 仅支持CPU。&lt;/li&gt;
+&lt;li&gt;full-vulkan 支持Vulkan同时也支持CPU,体积稍大一点,不到1G，可完全取代full-cpu。&lt;/li&gt;
+&lt;li&gt;full-cuda12 支持cuda12系列同时也支持CPU，目前在cuda12.9.2版。&lt;/li&gt;
+&lt;li&gt;full-cuda13 支持cuda13系列同时也支持CPU，目前在cuda13.3.0版。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Image Tag 没有和版本号关联的标识，如果想指定特定镜像只能查阅发布时间然后如&lt;code&gt;full-vulkan-yyyymmdd-xxxxxxx&lt;/code&gt;表示。&lt;/p&gt;
+&lt;h2 id=&#34;container-使用&#34;&gt;Container 使用
+&lt;/h2&gt;&lt;h3 id=&#34;基础环境&#34;&gt;基础环境
+&lt;/h3&gt;&lt;p&gt;通过 Container(Docker-like) 使用 audio.cpp 必须安装运行时，推荐 podman，天生 non-root 更安全。
+为了使用脚本便捷部署，推荐安装 &lt;code&gt;podman-compose&lt;/code&gt; 工具。
+如果是Nvidia显卡，需要&lt;a class=&#34;link&#34; href=&#34;https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/latest/debian.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;驱动&lt;/a&gt;和容器工具 &lt;code&gt;nvidia-container-toolkit&lt;/code&gt; 才能使用cuda加速。&lt;/p&gt;
+&lt;h3 id=&#34;pull&#34;&gt;Pull
+&lt;/h3&gt;&lt;p&gt;推荐 &lt;code&gt;full-vulkan&lt;/code&gt;, 体积只比cpu版本稍大一点，不到cuda版本的1/3，不受系统cuda版本制约兼容性好，和cuda版本一样能简便的调用 Nvidia GPU 加速。&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;podman pull ghcr.io/0xshug0/audio.cpp:full-vulkan
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;追求极致速度还是 cuda 更好，直接搭配Nvidia官方驱动和容器工具使用13即可。&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;podman pull ghcr.io/0xshug0/audio.cpp:full-cuda13
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h3 id=&#34;导入模型&#34;&gt;导入模型
+&lt;/h3&gt;&lt;p&gt;Docker版本没有集成预装工具，且官方说明没有提及，离线使用需要手动从仓库中挂载。
+否则会在WebUI看到有些模型可选择，却提示&lt;code&gt;Path missing&lt;/code&gt;。&lt;/p&gt;
+&lt;p&gt;源码仓库的 &lt;code&gt;audio.cpp/webui/configs/models_catalog.json&lt;/code&gt; 中有所有模型的检索路径，而集成的模型都在源码仓库的 &lt;code&gt;assets&lt;/code&gt;目录中，按图索骥手动挂载即可。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;audio.cpp/assets/framework/audio_utilities -&amp;gt; /app/models/Audio-Utilities&lt;/li&gt;
+&lt;li&gt;audio.cpp/assets/framework/models -&amp;gt; /app/assets/framework/models&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;源码仓库的 &lt;code&gt;audio.cpp/model_specs&lt;/code&gt; 中列出了所用的模型的来源和组织方式，用模型名搜索相关档案，再搜索 &lt;code&gt;gguf&lt;/code&gt; 即可找到下载相关信息。
+省略前缀的gguf模型来自 &lt;a class=&#34;link&#34; href=&#34;https://huggingface.co/audio-cpp/audio.cpp-gguf/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://huggingface.co/audio-cpp/audio.cpp-gguf/&lt;/a&gt; ，files字段即为模型权重放置于镜像中&lt;code&gt;/app/models/&lt;/code&gt;的相对路径。
+根据指引将模型权重从 HuggingFace 下载后组织好准备在容器中挂载。&lt;/p&gt;
+&lt;p&gt;开发者还建立了&lt;a class=&#34;link&#34; href=&#34;https://huggingface.co/spaces/hf-audio/open_tts_leaderboard&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;模型排行榜&lt;/a&gt;共用户挑选模型。&lt;/p&gt;
+&lt;h3 id=&#34;compose&#34;&gt;Compose
+&lt;/h3&gt;&lt;p&gt;通过Compose方式运行不便于编写长启动命令，建议采用官方的json设定方式。
+参考如下，注意仅监听&lt;code&gt;127.0.0.1&lt;/code&gt;地址不能实现远程访问，即使端口映射也不行。&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;9
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-json&#34; data-lang=&#34;json&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;{&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nt&#34;&gt;&amp;#34;backend&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;vulkan&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nt&#34;&gt;&amp;#34;host&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;0.0.0.0&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nt&#34;&gt;&amp;#34;port&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;mi&#34;&gt;8080&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nt&#34;&gt;&amp;#34;ui&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;kc&#34;&gt;true&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nt&#34;&gt;&amp;#34;ui_management&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;kc&#34;&gt;true&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nt&#34;&gt;&amp;#34;models_root&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;s2&#34;&gt;&amp;#34;/app/models&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;  &lt;span class=&#34;nt&#34;&gt;&amp;#34;models&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt; &lt;span class=&#34;p&#34;&gt;[]&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;p&#34;&gt;}&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;WebUI必须开启容器的网络功能，建议指定为内部网桥的方式避免默认的NAT，以阻止服务外联。&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;19
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;20
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;21
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;22
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-compose.yml&#34; data-lang=&#34;compose.yml&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;nt&#34;&gt;networks&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;        &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;audionet&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;driver&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;l&#34;&gt;bridge&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;internal&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;kc&#34;&gt;true&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;&lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;services&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;        &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;server&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;command&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;p&#34;&gt;[&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;server&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;--config&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;,&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;server-webui.json&amp;#34;&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;]&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;container_name&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;l&#34;&gt;AudioCpp&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;devices&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                        &lt;/span&gt;- &lt;span class=&#34;l&#34;&gt;nvidia.com/gpu=all&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;image&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;l&#34;&gt;audio.cpp:full-vulkan&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;networks&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                        &lt;/span&gt;- &lt;span class=&#34;l&#34;&gt;audionet&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;ports&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                        &lt;/span&gt;- &lt;span class=&#34;s2&#34;&gt;&amp;#34;127.0.0.1:8080:8080&amp;#34;&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;volumes&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                        &lt;/span&gt;- &lt;span class=&#34;l&#34;&gt;path/to/your/gguf/models:/app/models:ro&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                        &lt;/span&gt;- &lt;span class=&#34;l&#34;&gt;audio.cpp/assets/framework/audio_utilities:/app/models/Audio-Utilities:ro&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                        &lt;/span&gt;- &lt;span class=&#34;l&#34;&gt;audio.cpp/assets/framework/models:/app/assets/framework/models:ro&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                        &lt;/span&gt;- &lt;span class=&#34;l&#34;&gt;server-webui.json:/app/server-webui.json:ro&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;w&#34;&gt;                &lt;/span&gt;&lt;span class=&#34;nt&#34;&gt;working_dir&lt;/span&gt;&lt;span class=&#34;p&#34;&gt;:&lt;/span&gt;&lt;span class=&#34;w&#34;&gt; &lt;/span&gt;&lt;span class=&#34;l&#34;&gt;/app&lt;/span&gt;&lt;span class=&#34;w&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;在 &lt;code&gt;compose.yml&lt;/code&gt; 的目录中运行 &lt;code&gt;podman-compose up -d&lt;/code&gt;即可访问 http://127.0.0.1:8080 来通过 audio.cpp 体验各种语音AI模型了。&lt;/p&gt;
+&lt;p&gt;略有不足，终端并不打印访问链接。&lt;/p&gt;
+&lt;h2 id=&#34;windows-直接运行&#34;&gt;Windows 直接运行
+&lt;/h2&gt;&lt;p&gt;目前 audio.cpp 只能通过命令行方式启动，在Windows也需要进入 audio.cpp 目录通过终端(cmd/powershell)运行。&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-cmd&#34; data-lang=&#34;cmd&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;audiocpp_server.exe --backend vulkan --ui --ui_management --host 0.0.0.0 --port 8080 --models_root X:\your\gguf\path --models &lt;span class=&#34;s2&#34;&gt;&amp;#34;[]&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;h2 id=&#34;webui&#34;&gt;WebUI
+&lt;/h2&gt;&lt;p&gt;通过上述方式都是启动 audio.cpp 的 WebUI。其他专业用法请参考&lt;a class=&#34;link&#34; href=&#34;https://github.com/0xShug0/audio.cpp/blob/main/docs/usage.md&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;官方文档&lt;/a&gt;，本文不做介绍。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://localfreedom.pages.dev/img/audio.cpp-screenshot.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;WebUI&#34;
+	
+	
+&gt;
+WebUI 中按照功能分为TTS、ASR、Music、声音转换、降噪、分源、分析、声源设计等板块。
+每个板块的 Models 栏可下拉查看支持的模型，在模型路径中识别到的会呈现亮白色可选择。
+使用都很友好，上传相关素材即可体验效果，都是0-shot或few-shot的情况。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;有些模型提供 &lt;code&gt;orig&lt;/code&gt; 版本下载，但 WebUI 不显示，只要重命名模型权重，将&lt;code&gt;orig&lt;/code&gt;创建软链接为&lt;code&gt;bf16&lt;/code&gt;或WebUI中最高精度的名字即可，如 &lt;code&gt;ln -s qwen3-tts-12hz-1.7b-base-orig.gguf qwen3-tts-12hz-1.7b-base-bf16.gguf&lt;/code&gt;。&lt;/p&gt;
+&lt;/blockquote&gt;
+</description>
+        </item>
+        <item>
         <title>Browser 虚拟定位</title>
         <link>https://localfreedom.pages.dev/p/browser-%E8%99%9A%E6%8B%9F%E5%AE%9A%E4%BD%8D/</link>
         <pubDate>Sun, 06 Dec 2026 07:43:54 +0000</pubDate>
