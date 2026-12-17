@@ -3,7 +3,28 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://localfreedom.pages.dev/</loc>
-    <lastmod>2026-12-10T11:24:07+00:00</lastmod>
+    <lastmod>2026-12-17T12:45:48+00:00</lastmod>
+  </url><url>
+    <loc>https://localfreedom.pages.dev/categories/</loc>
+    <lastmod>2026-12-17T12:45:48+00:00</lastmod>
+  </url><url>
+    <loc>https://localfreedom.pages.dev/post/</loc>
+    <lastmod>2026-12-17T12:45:48+00:00</lastmod>
+  </url><url>
+    <loc>https://localfreedom.pages.dev/tags/</loc>
+    <lastmod>2026-12-17T12:45:48+00:00</lastmod>
+  </url><url>
+    <loc>https://localfreedom.pages.dev/categories/tip/</loc>
+    <lastmod>2026-12-17T12:45:48+00:00</lastmod>
+  </url><url>
+    <loc>https://localfreedom.pages.dev/tags/vm/</loc>
+    <lastmod>2026-12-17T12:45:48+00:00</lastmod>
+  </url><url>
+    <loc>https://localfreedom.pages.dev/tags/vmware/</loc>
+    <lastmod>2026-12-17T12:45:48+00:00</lastmod>
+  </url><url>
+    <loc>https://localfreedom.pages.dev/p/vmware-workstation-pro-%E5%90%84%E7%A7%8D%E7%96%91%E9%9A%BE%E6%9D%82%E7%97%87%E5%A4%84%E7%90%86/</loc>
+    <lastmod>2026-12-17T12:45:48+00:00</lastmod>
   </url><url>
     <loc>https://localfreedom.pages.dev/tags/ai/</loc>
     <lastmod>2026-12-10T11:24:07+00:00</lastmod>
@@ -11,19 +32,7 @@
     <loc>https://localfreedom.pages.dev/p/audio.cpp-%E6%9C%80%E8%BD%BB%E9%87%8F%E7%9A%84%E6%9C%AC%E5%9C%B0%E5%8F%8B%E5%A5%BD%E8%AF%AD%E9%9F%B3%E7%B1%BBllm%E5%85%A8%E9%9D%A2%E4%BD%93%E9%AA%8C%E5%B9%B3%E5%8F%B0/</loc>
     <lastmod>2026-12-10T11:24:07+00:00</lastmod>
   </url><url>
-    <loc>https://localfreedom.pages.dev/categories/</loc>
-    <lastmod>2026-12-10T11:24:07+00:00</lastmod>
-  </url><url>
-    <loc>https://localfreedom.pages.dev/post/</loc>
-    <lastmod>2026-12-10T11:24:07+00:00</lastmod>
-  </url><url>
-    <loc>https://localfreedom.pages.dev/tags/</loc>
-    <lastmod>2026-12-10T11:24:07+00:00</lastmod>
-  </url><url>
     <loc>https://localfreedom.pages.dev/categories/usage/</loc>
-    <lastmod>2026-12-10T11:24:07+00:00</lastmod>
-  </url><url>
-    <loc>https://localfreedom.pages.dev/tags/vm/</loc>
     <lastmod>2026-12-10T11:24:07+00:00</lastmod>
   </url><url>
     <loc>https://localfreedom.pages.dev/tags/browser/</loc>
@@ -33,9 +42,6 @@
     <lastmod>2026-12-06T07:43:54+00:00</lastmod>
   </url><url>
     <loc>https://localfreedom.pages.dev/tags/online/</loc>
-    <lastmod>2026-12-06T07:43:54+00:00</lastmod>
-  </url><url>
-    <loc>https://localfreedom.pages.dev/categories/tip/</loc>
     <lastmod>2026-12-06T07:43:54+00:00</lastmod>
   </url><url>
     <loc>https://localfreedom.pages.dev/tags/linux/</loc>
