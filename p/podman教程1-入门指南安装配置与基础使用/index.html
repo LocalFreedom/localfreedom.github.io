@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en-us" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="What, Why, How about Podman in the blog.">
+<title>Podman教程1: 入门指南——安装、配置与基础使用</title>
+
+<link rel='canonical' href='https://localfreedom.pages.dev/p/podman%E6%95%99%E7%A8%8B1-%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%9F%BA%E7%A1%80%E4%BD%BF%E7%94%A8/'>
+
+<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="Podman教程1: 入门指南——安装、配置与基础使用">
+<meta property='og:description' content="What, Why, How about Podman in the blog.">
+<meta property='og:url' content='https://localfreedom.pages.dev/p/podman%E6%95%99%E7%A8%8B1-%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%9F%BA%E7%A1%80%E4%BD%BF%E7%94%A8/'>
+<meta property='og:site_name' content='局域自由博客'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:tag' content='Linux' /><meta property='article:tag' content='RecommendList' /><meta property='article:tag' content='VM' /><meta property='article:published_time' content='2026-12-20T08:21:06&#43;00:00'/><meta property='article:modified_time' content='2026-12-20T08:21:06&#43;00:00'/><meta property='og:image' content='https://localfreedom.pages.dev/img/podman-3-logo-266w-253h.webp' />
+<meta name="twitter:title" content="Podman教程1: 入门指南——安装、配置与基础使用">
+<meta name="twitter:description" content="What, Why, How about Podman in the blog."><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://localfreedom.pages.dev/img/podman-3-logo-266w-253h.webp' />
+    <link rel="shortcut icon" href="/favicon.png" />
+
+  
+
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/img/aVatar_hu15199967034214377255.png" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">局域自由博客</a></h1>
+            <h2 class="site-description">梳理技术堆栈，以尽可能离线的方式摆脱在线服务的监控，捍卫个人数字权利。</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://alternativeto.net/user/localfreedom/'
+                        target="_blank"
+                        title="AlternativeTo"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" id="Capa_2" data-name="Capa 2" viewBox="0 0 500 500">
+    <defs>
+        <style>
+            .cls-1{fill:#0c9ef0;stroke-width:0}
+        </style>
+    </defs>
+    <path d="M250 8.66c133.29 0 241.34 108.05 241.34 241.34S383.29 491.34 250 491.34 8.66 383.28 8.66 250 116.71 8.66 250 8.66M250 0C112.15 0 0 112.15 0 250s112.15 250 250 250 250-112.15 250-250S387.84 0 250 0Z" class="cls-1"/>
+    <path d="M385.6 377.84c-.39.08-.77.17-1.16.25.71 2.47 1.37 4.82 1.96 7.19 1.4 5.64 2.81 11.28 4.21 16.91 9.54-8.85 18.25-18.57 26.01-29.04-6.35.75-12.86 1.53-19.23 2.43-3.92.55-7.75 1.38-11.8 2.26Z" class="cls-1"/>
+    <path d="M405 288.35c-78.81-12.75-161.7 12.77-228.94 53.36-15.77 9.52-33.12 18.95-44.36 34-7.65 10.28-11.68 22.52-14.14 35 6.45 5.28 13.23 10.18 20.31 14.67.01-.69.02-1.38.04-2.07.27-8.54 1.34-17.22 4.77-25.12 3.8-8.75 9.96-14.14 17.56-19.54 15.75-11.21 33.3-20.14 50.25-29.01 1.16-.61 2.81-.6 4.22-.88.32 1.28.99 2.59.9 3.85-.43 5.88-.3 11.81-.16 17.71.46 21.16 1.84 42.32 3.27 63.47.49 7.29 1 14.58 1.5 21.85a210.03 210.03 0 0 0 28.99 2.02c47.79 0 91.82-16.12 126.94-43.21-2.94-10.22-5.89-20.43-8.85-30.64-.12-.44-.27-.87-.43-1.3-.45.1-.9.21-1.33.34-25.77 7.16-51.97 17.21-80.11 30.75-.24.12-.49.25-.74.38-1.23.65-2.91 1.54-4.94 1.55h-.04c-2.47 0-5.79-1.37-7.08-3.94-1.33-2.67-.35-6.37 1.33-8.29 1.37-1.57 3.16-2.52 4.59-3.29l.79-.43a380.648 380.648 0 0 1 79.26-33.27c.75-.22 1.5-.45 2.25-.68-.48-1.23-.97-2.47-1.45-3.73-2.1-5.43-4.28-11.04-6.68-16.45-3.08-6.93-6.59-13.87-9.99-20.58l-1.75-3.47c-1.13-2.24-2.28-5.18-1.14-8.09.5-1.28 1.65-3.01 4.27-3.99 3.64-1.35 9.07 1.35 10.65 4.46 8.63 17 16.03 32.19 22.63 46.44.29.62.49.98.62 1.17.19-.02.51-.06.97-.16 16.55-3.77 32.97-5.37 48.79-4.77a206.84 206.84 0 0 0 18.46-39.79c-11.35-14.57-24.88-25.64-41.25-28.3Z" class="cls-1"/>
+    <path d="M455.59 229.46c-.46-4.53-1.19-9.03-2.04-13.52-.63-3.33-1.32-6.65-2.01-9.96-.74-3.57-1.38-7.17-2.26-10.71a191.17 191.17 0 0 0-16.52-43.66 198.68 198.68 0 0 0-7.62-13.22c-2.7-4.28-5.56-8.45-8.58-12.5a198.04 198.04 0 0 0-9.48-11.76c-3.3-3.79-6.74-7.45-10.31-10.98-3.56-3.52-7.26-6.92-11.07-10.17-3.81-3.26-7.75-6.36-11.78-9.33-4.04-2.97-8.18-5.79-12.42-8.47-4.24-2.68-8.58-5.2-13-7.56-4.43-2.37-8.94-4.58-13.52-6.64a214.17 214.17 0 0 0-28.32-10.37c-9.71-2.8-19.61-4.89-29.62-6.28-5.03-.69-10.08-1.21-15.14-1.54a210.5 210.5 0 0 0-15.28-.43c-5.12.05-10.25.29-15.35.71-5.14.44-10.27 1.06-15.36 1.89a202.245 202.245 0 0 0-30.51 7.42 194.41 194.41 0 0 0-15.01 5.59c-5.02 2.1-9.94 4.39-14.77 6.88-2.28 1.17-4.52 2.42-6.77 3.64-59.26 34.17-98.24 95-104.51 163.13-1.04 19.63.34 39.3 4.04 58.6h-.03s3.98 23.43 6.22 27.81c10.96 41.42 30.06 77.99 55.15 71.21a3.466 3.466 0 0 0 2.33-4.32c-.05-.15-.1-.31-.17-.45a19.924 19.924 0 0 1-10.91-7.84c-13.87-23.27 56.73-73.11 153.16-109.78 88.57-33.73 168.56-44.67 186.77-26.77 3.6 2.95 5 7.84 3.49 12.25a63.244 63.244 0 0 1-19.45 29.8c-.76.73-1.2 1.74-1.2 2.79s.43 2.07 1.19 2.8a3.783 3.783 0 0 0 5.1.24 73.937 73.937 0 0 0 24.37-35.04c.58-1.78.7-3.89.94-5.75.24-1.96.42-3.93.52-5.9.2-3.93.11-7.89-.29-11.83Zm-325.31 76.13c-11.8 8.37-32.37 23.36-40.98 40.1-3.36 6.45-6.5 1.43-8.46-2.24a203.578 203.578 0 0 1-11.27-31.61c-.01-.02-.02-.05-.03-.07-1.38-5.03-5.87-21.66-6.31-26.6.01-.01.02-.03.03-.03a223.567 223.567 0 0 1-3.9-54.95c5.86-62.88 41.87-119 96.56-150.56 4.94-2.76 9.9-5.27 14.9-7.55 4.9-2.23 24.81-9.65 5.11 7.81a175.388 175.388 0 0 0-56.81 114.21c-1.91 22.42 4.6 64.4 16.1 95.21 3.62 9.65.66 12.34-4.95 16.29Zm233.46-103.5a9.082 9.082 0 0 1-6.16 4.02 354.99 354.99 0 0 0-65.42 15.52c-2.48.75-5.17.42-7.4-.93a9.109 9.109 0 0 1-4.23-6.14l-1.68-7.68c-.41-1.94.57-3.91 2.37-4.74 24.87-9.94 51.13-16 77.84-17.97 1.99-.1 3.75 1.29 4.12 3.26l1.75 7.39c.64 2.48.21 5.12-1.19 7.26Zm42.35-39.08a3.47 3.47 0 0 1-3.82 2.2c-61.41-9.13-147.26 22.36-147.26 22.36a368.787 368.787 0 0 0-84.37 39.83c-4.73 3.11-11.09 1.79-14.2-2.95-.74-1.13-1.25-2.39-1.5-3.71-1.48-7.84-2.38-15.77-2.73-23.73-1.71-21.62 2.42-43.3 11.97-62.77.58-1.08 1.16-2.16 1.82-3.2.08-.27.21-.53.38-.76l.3-.54.74-1.25.36-.55c29.76-48.75 96.58-68.19 149.92-52.31 26.73 8.2 50.75 23.48 69.49 44.23 2.93 3.44 22.71 30.94 18.9 43.15Z" class="cls-1"/>
+    <path d="m374.15 129.69-.05.11A83.714 83.714 0 0 0 334.38 95a121.444 121.444 0 0 0-58.84-8.95c-7.13.56-14.13 2.11-20.83 4.58a2.832 2.832 0 0 0-2.02 3.07 2.816 2.816 0 0 0 2.74 2.45 172.28 172.28 0 0 1 45.36 1.21c55.24 11.04 72.92 37.62 74.86 38.67.55.27 1.21-.27.94-.82-.72-1.88-1.54-3.73-2.44-5.53Z" class="cls-1"/>
+</svg>
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://bsky.app/profile/localfreedom.bsky.social'
+                        target="_blank"
+                        title="Bluesky"
+                        rel="me"
+                    >
+                        
+                        
+                            <?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path d="m123.97 25.42c-.32-11.8-10.13-15.93-15.43-15.82s-17.58 3.81-29.59 14.96-17.1 25.97-17.1 25.97-.76 0-1.41-.32-4.93-8.46-10.23-16.47-15.69-19.26-23.05-23.27c-7.36-4-18.29-2.6-20.99 2.71-2.71 5.3-2.16 14.07-2.06 24.13.11 10.06.11 14.39 2.81 25.75 2.71 11.36 14.93 14.07 14.93 14.07s-5.63 4.44-8.55 8.12-3.14 12.55 3.25 21.21c6.38 8.66 18.68 16.8 30.04 11.93s16.99-15.91 16.99-15.91c11.25 16.88 22.18 17.86 32.9 12.12 10.71-5.74 15.15-16.12 14.5-24.67s-9.04-14.09-9.04-14.09c4-1.08 14.67-4.09 17.27-12.31s5.09-26.3 4.76-38.09zm-5.58 1.82c-.65 8.33-1.62 25.75-6.6 33.65s-12.01 11.58-16.67 12.12c-4.65.54-7.47-.32-8.44.54s-.76 2.38 3.9 3.35c4.65.97 15.15 2.81 14.72 10.6s-6.71 18.94-19.05 21.75-21.75-14.18-22.18-16.67.11-5.41-2.16-5.41-1.73 5.52-6.17 11.8-11.25 11.9-20.78 12.77c-9.52.87-19.37-12.34-19.8-16.88s1.73-10.5 6.71-13.53 14.07-6.71 16.12-7.79c2.06-1.08 1.08-4.55-1.41-3.46-2.49 1.08-16.23 3.57-22.29-5.3-4.32-6.32-6.82-14.5-7.03-26.51-.22-12.01-.22-22.72 3.03-24.89 3.25-2.16 13.2-1.62 20.78 4.76 7.57 6.38 16.77 18.4 21.53 28.78 4.76 10.39 6.17 12.99 8.66 13.09 2.49.11 2.71-2.81 4.98-8.33s9.41-17.96 20.02-26.51c10.6-8.55 17.64-12.12 24.02-11.36s8.77 5.09 8.12 13.42zm-101.07-11.15c-4.98-.43-6.49 1.3-7.03 3.68s-.76 13.2.11 14.28 3.03 1.3 3.68-.11-.32-8.77.22-12.12 3.9-2.38 4.33-3.25.12-2.37-1.3-2.49zm8.55 67.2c-1.84.22-6.17 5.09-5.84 11.25s6.28 7.14 6.82 5.52-2.27-2.38-2.49-6.28 3.03-6.38 3.68-7.9c.65-1.51-.76-2.76-2.16-2.6zm76.18-60.71c.65-1.08.65-3.14-.87-3.25s-3.14.97-9.85 6.28c-6.71 5.3-12.29 11.65-13.09 13.53-.65 1.51 1.95 3.25 2.92 2.38s3.35-4.54 9.2-10.6c5.84-6.06 11.04-7.25 11.69-8.33zm-22.32 75.73c-1.14-.49-3.12 1.99-2.6 2.68.81 1.06 6.66 5.84 7.14 6.01.49.16 2.44-.73 2.44-1.54s-5.84-6.66-6.98-7.14zm2.19-1.54c.81 1.05 8.93 8.12 9.41 8.28.49.16 2.43-.73 2.43-1.54s-8.12-8.93-9.25-9.41c-1.14-.49-3.12 1.99-2.6 2.68zm13.15 3.24c.49.16 2.43-.73 2.43-1.54s-5.68-6.66-6.82-7.14c-1.14-.49-3.12 1.99-2.6 2.68.81 1.06 6.49 5.84 6.98 6.01zm3.73-4.62c.49.16 1.87-1.22 1.87-2.03s-3.81-4.79-4.95-5.28-3.12 1.99-2.6 2.68c.81 1.06 5.19 4.46 5.68 4.63zm.9-6.82c.49.08.97-.81 1.05-1.7s-1.79-3-2.68-3-2.34 1.65-1.79 2.27c.73.81 2.92 2.35 3.41 2.43zm-8.36-27.03c-.81-.24-3.35 1.73-2.92 2.44.49.81 6.25 6.01 6.9 6.41.65.41 2.11-.73 2.27-1.46s-5.44-7.14-6.25-7.39zm3.73-2.51c-.89.08-2.6 1.38-2.19 1.79 1.06 1.05 6.66 7.63 6.98 7.71s2.03-.49 2.27-1.46-6.17-8.12-7.06-8.03zm5.03-3.25c-.81 0-3.6.94-2.92 1.79.97 1.22 7.87 7.22 8.36 7.14s1.7-.73 1.38-1.46-6.01-7.47-6.82-7.47zm5.03-3.9c-.49-.08-2.87 1.48-2.52 2.03.57.89 5.76 6.41 6.57 6.66.81.24 1.62-1.14 1.7-2.03s-5.28-6.57-5.76-6.66zm3.33-5.43c-.97-.08-2.84 1.43-2.27 2.19.49.65 5.28 4.95 5.6 5.03s1.3-.81 1.38-2.11-3.73-5.03-4.71-5.11zm1.22-7.06c-.73-.16-2.25 1.86-1.95 2.35.65 1.05 4.3 3.98 4.79 3.98s1.54-.81 1.62-1.62-3.73-4.55-4.46-4.71zm1.54-5.85c-.97-.16-1.82 1.95-1.46 2.68.41.81 2.68 2.35 3.33 2.35s1.14-.81 1.22-2.11-2.11-2.76-3.08-2.92zm.41-6.17c-1.22-.08-2.1 2.37-1.46 3.33.32.49 1.54 1.46 2.35 1.79.81.32 1.95-.08 2.19-1.06.24-.97-1.87-3.98-3.08-4.06zm2.11-2.92c1.14-1.79-1.21-3.45-2.43-1.87-1.38 1.79 1.3 3.65 2.43 1.87z" fill="#1d1d1b"/></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://codeberg.org/LocalFreedom'
+                        target="_blank"
+                        title="Codeberg"
+                        rel="me"
+                    >
+                        
+                        
+                            <?xml version="1.0" encoding="utf-8"?><!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+<svg xmlns="http://www.w3.org/2000/svg"
+aria-label="Codeberg" role="img"
+viewBox="0 0 512 512"><rect
+width="512" height="512"
+rx="15%"
+fill="#ffffff"/><defs><linearGradient id="A" x1="259.804" x2="383.132" y1="161.4" y2="407.835" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#71c2ff"/><stop offset="1" stop-color="#39aaff"/></linearGradient></defs><path fill="url(#A)" d="M259.804 161.4c-.44 0-1.1 0-1.32.44l-.44 1.1L332.04 440.21a192.039 192.039 0 0 0 86.77-74.437L261.125 162.06a1.762 1.762 0 0 0-1.321-.661z" opacity=".5" paint-order="stroke markers fill"/><path fill="#2185d0" d="M255.3 71.8a192 192 0 0 0-162 294l160.1-207c.5-.6 1.5-1 2.6-1s2 .4 2.6 1l160 207a192 192 0 0 0 29.4-102c0-106-86-192-192-192a192 192 0 0 0-.7 0z" paint-order="stroke markers fill"/></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/LocalFreedom'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://archive.org/details/@localfreedom'
+                        target="_blank"
+                        title="InternetArchive"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg height="86" viewBox="0 0 76 86" width="76" xmlns="http://www.w3.org/2000/svg"><path d="m76 82v4h-76l.00080851-4zm-3-6v5h-70v-5zm-62.6696277-54 .8344146.4217275.4176066 6.7436084.4176065 10.9576581v10.5383496l-.4176065 13.1364492-.0694681 8.8498268-1.1825531.3523804h-4.17367003l-1.25202116-.3523804-.48627608-8.8498268-.41840503-13.0662957v-10.5375432l.41840503-11.028618.38167482-6.7798947.87034634-.3854412zm60.0004653 0 .8353798.4217275.4168913 6.7436084.4168913 10.9576581v10.5383496l-.4168913 13.1364492-.0686832 8.8498268-1.1835879.3523804h-4.1737047l-1.2522712-.3523804-.4879704-8.8498268-.4168913-13.0662957v-10.5375432l.4168913-11.028618.3833483-6.7798947.8697215-.3854412zm-42.000632 0 .8344979.4217275.4176483 6.7436084.4176482 10.9576581v10.5383496l-.4176482 13.1364492-.0686764 8.8498268-1.1834698.3523804h-4.1740866l-1.2529447-.3523804-.4863246-8.8498268-.4168497-13.0662957v-10.5375432l.4168497-11.028618.38331-6.7798947.8688361-.3854412zm23 0 .8344979.4217275.4176483 6.7436084.4176482 10.9576581v10.5383496l-.4176482 13.1364492-.0686764 8.8498268-1.1834698.3523804h-4.1740866l-1.2521462-.3523804-.4871231-8.8498268-.4168497-13.0662957v-10.5375432l.4168497-11.028618.38331-6.7798947.8696347-.3854412zm21.6697944-9v7h-70v-7zm-35.7200748-13 36.7200748 8.4088317-1.4720205 2.5911683h-70.32799254l-2.19998696-2.10140371z" fill="#2c2c2c" fill-rule="evenodd"/></svg>
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='/index.xml'
+                        target="_blank"
+                        title="RSS"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>Home</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Archives</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>Search</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/links/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>Links</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#简介">简介</a>
+      <ol>
+        <li><a href="#podman-vs-docker">Podman vs. Docker</a></li>
+      </ol>
+    </li>
+    <li><a href="#安装">安装</a>
+      <ol>
+        <li><a href="#本体">本体</a></li>
+        <li><a href="#配套工具">配套工具</a></li>
+      </ol>
+    </li>
+    <li><a href="#配置">配置</a>
+      <ol>
+        <li><a href="#限制后台服务">限制后台服务</a></li>
+        <li><a href="#来源索引配置">来源索引配置</a></li>
+        <li><a href="#执行时参数配置">执行时参数配置</a></li>
+        <li><a href="#存储配置">存储配置</a></li>
+        <li><a href="#网络配置">网络配置</a></li>
+      </ol>
+    </li>
+    <li><a href="#containerfile-镜像构造描述">Containerfile 镜像构造描述</a></li>
+    <li><a href="#compose-的容器编排描述">Compose 的容器编排描述</a></li>
+    <li><a href="#运行">运行</a>
+      <ol>
+        <li><a href="#基本信息与账号">基本信息与账号</a></li>
+        <li><a href="#image操作">Image操作</a></li>
+        <li><a href="#containerc操作">Containerc操作</a></li>
+      </ol>
+    </li>
+    <li><a href="#上手清单">上手清单</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="has-image main-article">
+    <header class="article-header">
+        <div class="article-image">
+            <a href="/p/podman%E6%95%99%E7%A8%8B1-%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%9F%BA%E7%A1%80%E4%BD%BF%E7%94%A8/">
+                
+                    <img src="/img/podman-3-logo-266w-253h.webp" loading="lazy" alt="Featured image of post Podman教程1: 入门指南——安装、配置与基础使用" />
+                
+            </a>
+        </div>
+    
+
+    <div class="article-details">
+    
+    <header class="article-category">
+        
+            <a href="/categories/usage/" >
+                Usage
+            </a>
+        
+    </header>
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/podman%E6%95%99%E7%A8%8B1-%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%9F%BA%E7%A1%80%E4%BD%BF%E7%94%A8/">Podman教程1: 入门指南——安装、配置与基础使用</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            What, Why, How about Podman in the blog.
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published">Dec 20, 2026</time>
+            </div>
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    6 minute read
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+</div>
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <h2 id="简介">简介
+</h2><p>Podman 是红帽公司推出的符合 <a class="link" href="https://en.wikipedia.org/wiki/Open_Container_Initiative"  target="_blank" rel="noopener"
+    >开放原始码容器倡议</a>（OCI）的开源容器管理工具。它不仅可以管理 Linux 上的容器、镜像、卷与 Pod，也能通过虚拟机支持在 macOS 和 Microsoft Windows 上运行。整体基于 libpod 库，为容器、Pod、镜像与卷提供完整的生命周期管理 API。
+可以说 Podman 最适合在Linux上取代Docker来构造整洁轻巧的容器化隔离环境。</p>
+<p>之前博文<a class="link" href="/p/docker%E7%9A%84%E5%AE%89%E8%A3%85%E4%B8%8E%E6%97%A5%E5%B8%B8%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7/" >Docker的安装与日常使用技巧</a>已经介绍了Docker。
+这篇文章基于 Linux 环境带你走完 Podman 的入门全过程：从安装与配置，到最常用的镜像/容器操作。</p>
+<h3 id="podman-vs-docker">Podman vs. Docker
+</h3><p>相比容器领域广为人知的开山鼻祖 Docker，Podman 有三个核心优势：</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>Docker</th>
+<th>Podman</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认运行方式</td>
+<td>需要 root 权限</td>
+<td>默认 rootless，更安全，即使容器被破坏也无法提权</td>
+</tr>
+<tr>
+<td>守护进程</td>
+<td>需要 daemon 后台服务</td>
+<td>无守护进程，更轻量、易于配置</td>
+</tr>
+<tr>
+<td>多容器管理</td>
+<td>后期加入编排操作</td>
+<td>吸收了 Kubernetes 中 Pod 的概念，集成多容器环境管理</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="安装">安装
+</h2><h3 id="本体">本体
+</h3><ul>
+<li><strong>Linux</strong>
+<ul>
+<li>Debian/Ubuntu: <code>sudo apt install podman</code></li>
+<li>Fedora/RHEL(pre-installed on recent versions): <code>sudo dnf install podman</code></li>
+<li>Arch/Manjaro: <code>sudo pacman -S podman</code></li>
+</ul>
+</li>
+<li><strong>Windows</strong>
+<ul>
+<li>先配置好 WSL 或 Hyper-V</li>
+<li>从 <a class="link" href="https://github.com/containers/podman/releases"  target="_blank" rel="noopener"
+    >Podman Github Releases</a> 下载安装包</li>
+<li>在 cmd 或 PowerShell 中执行初始化
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-powershell" data-lang="powershell"><span class="line"><span class="cl"><span class="n">podman</span> <span class="n">machine</span> <span class="n">init</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div></li>
+</ul>
+</li>
+<li><strong>MacOS</strong>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">brew install podman
+</span></span><span class="line"><span class="cl">podman machine init
+</span></span><span class="line"><span class="cl">podman machine start
+</span></span></code></pre></td></tr></table>
+</div>
+</div></li>
+</ul>
+<h3 id="配套工具">配套工具
+</h3><ul>
+<li><strong>Tool</strong>
+<ul>
+<li><code>containers-storage</code>: 优化存储</li>
+<li><code>podman-compose</code>: 用 YAML 文件配置自动化编排容器</li>
+<li><code>podman-toolbox</code></li>
+<li><code>distrobox</code></li>
+</ul>
+</li>
+<li><strong>UI</strong>
+<ul>
+<li><code>cockpit-podman</code>: Web管理界面</li>
+</ul>
+</li>
+</ul>
+<h2 id="配置">配置
+</h2><h3 id="限制后台服务">限制后台服务
+</h3><p>如果你不希望 Podman 自动更新或随服务后台运行，可以停用相关单元。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo systemctl disable podman-auto-update.service
+</span></span><span class="line"><span class="cl">sudo systemctl disable podman-auto-update.timer
+</span></span><span class="line"><span class="cl">sudo systemctl disable podman-restart.service
+</span></span><span class="line"><span class="cl">sudo systemctl disable podman.service
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h3 id="来源索引配置">来源索引配置
+</h3><p>可在以下位置配置:</p>
+<ul>
+<li>全局：<code>/etc/containers/registries.conf</code></li>
+<li>用户：<code>$HOME/.config/containers/registries.conf</code></li>
+</ul>
+<p>这里可以配置使用镜像，按照本博客的精神是鼓励使用镜像服务减轻对在线服务可靠性的依赖。
+不过<a class="link" href="https://hub.docker.com/"  target="_blank" rel="noopener"
+    >DockerHub</a>限制镜像分发，几乎没有可用的镜像。
+没关系，之后会介绍通过导入导出的方式完全离线的使用Podman的容器服务。</p>
+<h3 id="执行时参数配置">执行时参数配置
+</h3><p>按优先级从高到低，依次为用户、全局、默认设定:</p>
+<ul>
+<li>默认设定: <code>/usr/share/containers/containers.conf</code></li>
+<li>全局设定: <code>/etc/containers/containers.conf</code></li>
+<li>用户设定: <code>$HOME/.config/containers/containers.conf</code></li>
+</ul>
+<h3 id="存储配置">存储配置
+</h3><p>预设镜像和容器存储在 <code>~/.local/share/containers/storage/</code>。</p>
+<p>一些保守或老旧的 Linux 发行版中 Podman 采用 <strong>vfs</strong> 存储，会把每一层展开成完整副本。
+建议安装 <code>containers-storage</code> 包，或手动配置存储方式，推荐使用 <strong>overlay</strong>。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt install containers-storage
+</span></span></code></pre></td></tr></table>
+</div>
+</div><p>手动配置示例（<code>/usr/share/containers/storage.conf</code>、<code>/etc/containers/storage.conf</code> 或 <code>~/.config/containers/storage.conf</code> 均可）:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">driver</span> <span class="o">=</span> <span class="s2">&#34;overlay&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">runroot</span> <span class="o">=</span> <span class="s2">&#34;/run/containers/storage&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="n">graphroot</span> <span class="o">=</span> <span class="s2">&#34;/var/lib/containers/storage&#34;</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>⚠️ 改变存储方式后，需要重新导入之前所有Image、Container和Volume。</p>
+</blockquote>
+<h3 id="网络配置">网络配置
+</h3><p>运行容器时有预设的主机NAT网络，需要额外功能才专门配置其他虚拟容器网络。</p>
+<ul>
+<li><strong>创建</strong>：<code>podman network create 网络名 [选项如--driver=bridge和--internal=true]</code></li>
+<li><strong>连接</strong>：<code>podman network connect [选项] 网络名 容器ID</code></li>
+<li><strong>删除</strong>：
+<ul>
+<li>删除某个网络：<code>podman network rm 网络名</code></li>
+<li>清理所有闲置网络：<code>podman network prune</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="containerfile-镜像构造描述">Containerfile 镜像构造描述
+</h2><p>Containerfile（类似 Dockerfile）用于描述 Image 的构造过程。
+Podman 没有约束文件名称，建议按照 Docker 的规范取名 <code>Dockerfile</code>。</p>
+<p>执行构造时，在<code>Dockerfile</code>所在的目录执行指令<code>podman build -t 标签 .</code>即可。
+这里给出 Containerfile(Dockerfile) 的简易样式参考。</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-Dockerfile" data-lang="Dockerfile"><span class="line"><span class="cl"><span class="k">FROM</span><span class="s"> 基础镜像 AS 阶段名</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">ARG</span> 参数<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span>...<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">FROM</span><span class="s"> 基础镜像[:tag]</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">ARG</span> 参数<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">ARG</span> <span class="nv">参数</span><span class="o">=</span>值
+</span></span><span class="line"><span class="cl"><span class="k">ENV</span> <span class="nv">环境变量</span><span class="o">=</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">ENV</span> <span class="nv">环境变量</span><span class="o">=</span>值
+</span></span><span class="line"><span class="cl"><span class="k">LABEL</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">WORKDIR</span><span class="s"> 镜像中工作路径</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">ADD</span> 主机路径 镜像路径<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">COPY</span> 主机路径 镜像路径<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">RUN</span> 命令行<span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">EXPOSE</span><span class="s"> 端口号/协议</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">CMD</span> <span class="p">[</span><span class="s2">&#34;起始命令&#34;</span><span class="p">,</span> <span class="s2">&#34;参数1&#34;</span><span class="p">,</span> <span class="s2">&#34;参数2&#34;</span><span class="p">,</span> <span class="err">...</span><span class="p">]</span><span class="err">
+</span></span></span><span class="line"><span class="cl"><span class="err"></span><span class="k">ENTRYPOINT</span><span class="err">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="compose-的容器编排描述">Compose 的容器编排描述
+</h2><p>Compose 概念源自 Docker，通过 YAML 格式的设定文件将一组容器及其配套设置统一描述并一起执行。
+可参考 Docker 方面的<a class="link" href="https://docs.docker.com/compose/"  target="_blank" rel="noopener"
+    >指南</a>和<a class="link" href="https://docs.docker.com/reference/compose-file/"  target="_blank" rel="noopener"
+    >参考手册</a>编写。</p>
+<p>其实 Compose 就是将一条或多条指令一起写入一个设定文件。
+用 <code>podman-compose up</code> 指令完成最终操作。
+和 Dockerfile 类似，这个文件有预设名称 <code>compose.yml</code> 使用其他名称需用 <code>-f</code> 参数制定。</p>
+<p>下面给出简易实用参考:</p>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-compose.yaml" data-lang="compose.yaml"><span class="line"><span class="cl"><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;3&#39;</span><span class="w">	</span><span class="c"># 版本可省略</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">network</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">网络名</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">driver</span><span class="p">:</span><span class="w"> </span><span class="l">bridge</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">internal</span><span class="p">:</span><span class="w"> </span><span class="l">true或默认false</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="nt">services</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">db</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s1">&#39;数组形式&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;的命令行&#39;</span><span class="p">]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">devices</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">nvidia.com/gpu=all</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">镜像路径:版本号</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">network</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">网络名</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">卷名称:容器中路径</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">卷名称:容器中路径:ro等参数</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">主机路径:容器中路径:ro等参数(常用)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">web</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l">名称</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">服务名</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">db</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">environment</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">环境变量=值</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="l">环境变量</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l">镜像路径:版本号</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">ports</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span>- <span class="p">[</span><span class="l">主机IP:]主机端口[:容器端口]</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">read_only</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="l">volumes:	# 挂载主机路径不需要这么麻烦</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">卷名称</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">drive</span><span class="p">:</span><span class="w"> </span><span class="l">local等</span><span class="w">
+</span></span></span></code></pre></td></tr></table>
+</div>
+</div><blockquote>
+<p>⚠️ YAML 不能用 Tab</p>
+<p>示例可参考 <a class="link" href="https://github.com/containers/podman-compose/examples"  target="_blank" rel="noopener"
+    >podman-compose examples</a></p>
+</blockquote>
+<h2 id="运行">运行
+</h2><p>到了真正体验 Podman 的时候了。
+Podman 的命令行参数格式与 Docker 基本一致，几乎可以把 Docker 命令里的 <code>docker</code> 换成 <code>podman</code> 直接执行。</p>
+<h3 id="基本信息与账号">基本信息与账号
+</h3><ul>
+<li>显示配置信息
+<ul>
+<li><code>podman info</code></li>
+</ul>
+</li>
+<li>登入
+<ul>
+<li><code>podman login [选项] 地址</code></li>
+<li>可以用 token 取代密码</li>
+<li>拉取<strong>公共仓库</strong>不用登入，认证失败多半是拼写错误</li>
+<li>例如：<code>podman login -u localfreedom -p dckr_pat_xxx docker.io</code></li>
+<li>查看已登入用户: <code>podman login --get-login docker.io</code></li>
+<li>登入持久化: <code>--authfile=~/.config/containers/auth.json</code>（否则默认凭证保存在 <code>${XDG_RUNTIME_DIR}/containers/auth.json</code>，重启后会清空）</li>
+<li>更多关于登入信息丢失的处理: <a class="link" href="https://cevin.cc/post/podman-authfile-store-location"  target="_blank" rel="noopener"
+    >解决podman登录信息丢失的问题</a></li>
+</ul>
+</li>
+<li>登出
+<ul>
+<li>登出Hub站点 <code>podman logout [选项] 站点地址</code></li>
+<li>全部登出：<code>podman logout -a</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="image操作">Image操作
+</h3><ul>
+<li><strong>检索</strong>: <code>podman search [Query]</code>
+<ul>
+<li>例: <code>podman search docker.io/library/alpine</code></li>
+</ul>
+</li>
+<li><strong>拉取</strong>: <code>podman pull 镜像名[:版本号]</code>
+<ul>
+<li>例: <code>podman pull alpine:3.23</code></li>
+<li>例: <code>HTTPS_PROXY=socks5://127.0.0.1:1080 podman pull docker.io/library/alpine:3.23.2</code></li>
+<li>使用代理只要在前面设定环境变量即可，注意只能是 HTTPS 代理。</li>
+<li>例: <code>HTTPS_PROXY=socks5://127.0.0.1:1080 podman pull docker.io/animcogn/face_recognition:cpu</code></li>
+</ul>
+</li>
+<li><strong>查看</strong>: <code>podman images [--sort 排序字段，如 size（预设 created）]</code></li>
+<li><strong>保存/载入</strong>
+<ul>
+<li><code>podman save [镜像名:标签号] [-o|--output|&gt; filename.tar]</code></li>
+<li><code>podman load [-i|--input|&lt; filename.tar]</code></li>
+</ul>
+</li>
+<li><strong>删除</strong>: <code>podman rmi 镜像ID</code>
+<ul>
+<li>全部清空可用 <code>podman rmi $(podman images -q)</code></li>
+</ul>
+</li>
+<li><strong>清理悬虚镜像</strong>: <code>podman image prune</code>
+<ul>
+<li>加 <code>-a</code> 会清理所有不被容器使用的Image</li>
+</ul>
+</li>
+</ul>
+<h3 id="containerc操作">Containerc操作
+</h3><ul>
+<li>
+<p><strong>运行</strong>: <code>podman run [选项] 镜像名:版本 /bin/bash</code></p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>选项</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&ndash;cgroup-conf KEY=VALUE` |</td>
+<td>��级用法，通常不可用 |</td>
+</tr>
+<tr>
+<td>&ndash;detach, -d` |</td>
+<td>��台运行 |</td>
+</tr>
+<tr>
+<td>&ndash;device` |</td>
+<td>��机设备 <code>[:容器设备[:权限rwm]]</code> |</td>
+</tr>
+<tr>
+<td>&ndash;interactive, -i` |</td>
+<td>��互模式 |</td>
+</tr>
+<tr>
+<td>&ndash;memory, -m` |</td>
+<td>��制内存，单位 b/k/m/g |</td>
+</tr>
+<tr>
+<td>&ndash;mount` |</td>
+<td>��载文件系统 |</td>
+</tr>
+<tr>
+<td>&ndash;name` |</td>
+<td>��名 |</td>
+</tr>
+<tr>
+<td>&ndash;network, &ndash;net` |</td>
+<td>��络模式，预设 slirp4netns 为 NAT；<code>host</code> 共享主机所有网卡；<code>none</code> 会破坏 <code>-p</code> 端口映射选项。可用 <code>slirp4netns:allow_host_loopback=true</code> 允许访问主机(默认 IP 为 10.0.2.2)的端口 |</td>
+</tr>
+<tr>
+<td>&ndash;publish, -p` |</td>
+<td>��射容器端口 |</td>
+</tr>
+<tr>
+<td>&ndash;tty, -t` |</td>
+<td>��端 |</td>
+</tr>
+<tr>
+<td>&ndash;volume, -v` |</td>
+<td>��载卷，相当于 <code>--mount type=bind</code> |</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>示例：</li>
+</ul>
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">podman run -i -t --name<span class="o">=</span><span class="s2">&#34;deb&#34;</span> debian:13 /bin/bash
+</span></span><span class="line"><span class="cl">podman run -dit alpine:3.23.2 /bin/sh
+</span></span><span class="line"><span class="cl">podman run -dit -p 127.0.0.1:8000:8000/tcp -v path/to/host:/path/to/container:ro --name <span class="s2">&#34;port&#34;</span> python:latest sh
+</span></span></code></pre></td></tr></table>
+</div>
+</div></li>
+<li>
+<p><strong>查看</strong>: <code>podman ps -aq</code></p>
+<ul>
+<li><code>-a</code> 显示所有</li>
+<li><code>-q</code> 只显示 ID</li>
+<li>上下文所说的<code>容器ID</code>就是这里看到的<code>CONTAINER ID</code></li>
+</ul>
+</li>
+<li>
+<p><strong>创建但不运行</strong>: <code>podman create 镜像名:版本</code></p>
+</li>
+<li>
+<p><strong>导出</strong>: <code>podman export -o 文件名 容器ID</code></p>
+</li>
+<li>
+<p><strong>进入容器</strong></p>
+<ul>
+<li><code>podman attach 容器ID|容器名</code> —— 退出容器会停止</li>
+<li><code>podman exec -it 容器ID|容器名 SHELL路径</code> —— 退出不会停止</li>
+</ul>
+</li>
+<li>
+<p><strong>停止</strong>: <code>podman stop 容器ID</code></p>
+<ul>
+<li>全部停止: <code>podman stop $(podman ps -q)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>删除</strong>: <code>podman rm 容器ID</code></p>
+<ul>
+<li>全部删除: <code>podman rm $(podman ps -aq)</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="上手清单">上手清单
+</h2><p>了解了 Podman 的基本使用方式，下面博主推荐一些常用 Image 及 Tag，方便大家及时体验 Podman 的容器虚拟化功能。</p>
+<ul>
+<li><strong>基础</strong>
+<ul>
+<li>docker.io/library/debian: <code>trixie</code>、<code>13</code>、<code>13.7</code></li>
+<li>docker.io/library/alpine: <code>latest</code>、<code>3.23</code>、<code>3.23.2</code></li>
+<li>docker.io/library/python: <code>latest</code>、<code>trixie</code>、<code>3.15.3</code>、<code>3.15.3-trixie</code></li>
+</ul>
+</li>
+<li><strong>数据库</strong>
+<ul>
+<li>docker.io/library/mysql: <code>latest</code></li>
+</ul>
+</li>
+<li><strong>SAAS</strong>
+<ul>
+<li>docker.io/library/nextcloud: <code>35</code>、<code>stable</code></li>
+<li>docker.io/jgraph/drawio: <code>latest</code></li>
+</ul>
+</li>
+<li><strong>AI</strong>
+<ul>
+<li>docker.io/animcogn/face_recognition: <code>cpu</code></li>
+<li>ghcr.io/ggml-org/llama.cpp: <code>server-vulkan-v1.2.0</code></li>
+<li>ghcr.io/0xshug0/audio.cpp: <code>0.9.8-full-vulkan</code></li>
+</ul>
+</li>
+</ul>
+<p>由于 Image 是分层分块存储，相同 hash 的块只存一份，因此按基础镜像做<strong>同根生</strong>的组织能大幅降低存储空间和网络流量消耗，即已经下载过的块不会下载第二遍。
+同一状态的多个标签不会重复下载，但更新时需要分别更新。</p>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/linux/">Linux</a>
+        
+            <a href="/tags/recommendlist/">RecommendList</a>
+        
+            <a href="/tags/vm/">VM</a>
+        
+    </section>
+
+
+    
+    <section class="article-copyright">
+        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-copyright" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <path d="M14.5 9a3.5 4 0 1 0 0 6" />
+</svg>
+
+
+
+        <span>Licensed under CC BY-NC-SA 4.0</span>
+    </section>
+    </footer>
+
+
+    
+        <link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
+            ><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
+                defer
+                >
+            </script><script>
+    window.addEventListener("DOMContentLoaded", () => {
+	const mainArticleElement = document.querySelector(".main-article");
+        renderMathInElement(mainArticleElement, {
+            delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "$", right: "$", display: false },
+                { left: "\\(", right: "\\)", display: false },
+                { left: "\\[", right: "\\]", display: true }
+            ],
+            ignoredClasses: ["gist"]
+        });})
+</script>
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">Related content</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="has-image">
+    <a href="/p/audio.cpp-%E6%9C%80%E8%BD%BB%E9%87%8F%E7%9A%84%E6%9C%AC%E5%9C%B0%E5%8F%8B%E5%A5%BD%E8%AF%AD%E9%9F%B3%E7%B1%BBllm%E5%85%A8%E9%9D%A2%E4%BD%93%E9%AA%8C%E5%B9%B3%E5%8F%B0/">
+        
+        
+            <div class="article-image">
+                
+                    <img src="/img/audio.cpp-icon.png" loading="lazy" data-key="" data-hash="/img/audio.cpp-icon.png"/>
+                
+            </div>
+        
+
+        <div class="article-details">
+            <h2 class="article-title">audio.cpp 最轻量的本地友好语音类LLM全面体验平台</h2>
+        </div>
+    </a>
+</article>
+
+            
+                
+<article class="has-image">
+    <a href="/p/android-%E8%87%AA%E5%B8%A6%E8%99%9A%E6%8B%9F%E6%9C%BA%E5%B7%A5%E4%BD%9C%E8%B5%84%E6%96%99%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97/">
+        
+        
+            <div class="article-image">
+                
+                    <img src="/img/work-profile.webp" loading="lazy" data-key="" data-hash="/img/work-profile.webp"/>
+                
+            </div>
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Android 自带虚拟机——工作资料入门指南</h2>
+        </div>
+    </a>
+</article>
+
+            
+                
+<article class="has-image">
+    <a href="/p/virtualbox-%E8%AE%BE%E5%AE%9A%E5%92%8C%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/">
+        
+        
+            <div class="article-image">
+                
+                    <img src="/img/virtualbox.png" loading="lazy" data-key="" data-hash="/img/virtualbox.png"/>
+                
+            </div>
+        
+
+        <div class="article-details">
+            <h2 class="article-title">VirtualBox 设定和使用指南</h2>
+        </div>
+    </a>
+</article>
+
+            
+                
+<article class="has-image">
+    <a href="/p/llama.cpp-llm%E6%97%B6%E4%BB%A3%E6%A0%B8%E5%BF%83%E5%BC%95%E6%93%8E%E6%8C%87%E5%8D%97/">
+        
+        
+            <div class="article-image">
+                
+                    <img src="/img/llamacpp.png" loading="lazy" data-key="" data-hash="/img/llamacpp.png"/>
+                
+            </div>
+        
+
+        <div class="article-details">
+            <h2 class="article-title">llama.cpp LLM时代核心引擎指南</h2>
+        </div>
+    </a>
+</article>
+
+            
+                
+<article class="has-image">
+    <a href="/p/git-%E4%BB%A3%E7%A0%81%E5%8F%8A%E4%B8%80%E5%88%87%E6%96%87%E6%9C%AC%E6%A1%A3%E6%A1%88%E7%9A%84%E7%AE%A1%E7%90%86%E7%A5%9E%E5%99%A8/">
+        
+        
+            <div class="article-image">
+                
+                    <img src="/img/git.png" loading="lazy" data-key="" data-hash="/img/git.png"/>
+                
+            </div>
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Git 代码及一切文本档案的管理神器</h2>
+        </div>
+    </a>
+</article>
+
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <div class="disqus-container">
+    <div id="disqus_thread"></div>
+<script>
+    window.disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "stack" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+</div>
+
+<style>
+    .disqus-container {
+        background-color: var(--card-background);
+        border-radius: var(--card-border-radius);
+        box-shadow: var(--shadow-l1);
+        padding: var(--card-padding);
+    }
+</style>
+
+<script>
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (typeof DISQUS == 'object') {
+            DISQUS.reset({
+                reload: true
+            });
+        }
+    })
+</script>
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2023 - 
+        
+        2026 局域自由博客
+    </section>
+    
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.31.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a>
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "828fe12e847a40f5b768caa3208478ba"}'></script>
+
+
+<script src="https://keepandroidopen.org/banner.js"></script>
+
+    </body>
+</html>

@@ -6,10 +6,26 @@
         <description>Recent content in Tags on 局域自由博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Thu, 17 Dec 2026 12:45:48 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 20 Dec 2026 08:21:06 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Linux</title>
+        <link>https://localfreedom.pages.dev/tags/linux/</link>
+        <pubDate>Sun, 20 Dec 2026 08:21:06 +0000</pubDate>
+        
+        <guid>https://localfreedom.pages.dev/tags/linux/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>RecommendList</title>
+        <link>https://localfreedom.pages.dev/tags/recommendlist/</link>
+        <pubDate>Sun, 20 Dec 2026 08:21:06 +0000</pubDate>
+        
+        <guid>https://localfreedom.pages.dev/tags/recommendlist/</guid>
+        <description></description>
+        </item>
+        <item>
         <title>VM</title>
         <link>https://localfreedom.pages.dev/tags/vm/</link>
-        <pubDate>Thu, 17 Dec 2026 12:45:48 +0000</pubDate>
+        <pubDate>Sun, 20 Dec 2026 08:21:06 +0000</pubDate>
         
         <guid>https://localfreedom.pages.dev/tags/vm/</guid>
         <description></description>
@@ -47,14 +63,6 @@
         <description></description>
         </item>
         <item>
-        <title>Linux</title>
-        <link>https://localfreedom.pages.dev/tags/linux/</link>
-        <pubDate>Fri, 04 Dec 2026 11:24:05 +0000</pubDate>
-        
-        <guid>https://localfreedom.pages.dev/tags/linux/</guid>
-        <description></description>
-        </item>
-        <item>
         <title>Network</title>
         <link>https://localfreedom.pages.dev/tags/network/</link>
         <pubDate>Fri, 04 Dec 2026 11:24:05 +0000</pubDate>
@@ -76,14 +84,6 @@
         <pubDate>Sun, 29 Nov 2026 06:11:24 +0000</pubDate>
         
         <guid>https://localfreedom.pages.dev/tags/os/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>RecommendList</title>
-        <link>https://localfreedom.pages.dev/tags/recommendlist/</link>
-        <pubDate>Sun, 29 Nov 2026 06:11:24 +0000</pubDate>
-        
-        <guid>https://localfreedom.pages.dev/tags/recommendlist/</guid>
         <description></description>
         </item>
         <item>
