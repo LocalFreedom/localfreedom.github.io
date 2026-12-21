@@ -6,7 +6,307 @@
         <description>Recent content in VM on 局域自由博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en-us</language>
-        <lastBuildDate>Sun, 20 Dec 2026 08:21:06 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/tags/vm/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 21 Dec 2026 10:12:22 +0000</lastBuildDate><atom:link href="https://localfreedom.pages.dev/tags/vm/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Podman教程2: 进阶实践——GPU透传、GUI、输入法与避坑经验</title>
+        <link>https://localfreedom.pages.dev/p/podman%E6%95%99%E7%A8%8B2-%E8%BF%9B%E9%98%B6%E5%AE%9E%E8%B7%B5gpu%E9%80%8F%E4%BC%A0gui%E8%BE%93%E5%85%A5%E6%B3%95%E4%B8%8E%E9%81%BF%E5%9D%91%E7%BB%8F%E9%AA%8C/</link>
+        <pubDate>Mon, 21 Dec 2026 10:12:22 +0000</pubDate>
+        
+        <guid>https://localfreedom.pages.dev/p/podman%E6%95%99%E7%A8%8B2-%E8%BF%9B%E9%98%B6%E5%AE%9E%E8%B7%B5gpu%E9%80%8F%E4%BC%A0gui%E8%BE%93%E5%85%A5%E6%B3%95%E4%B8%8E%E9%81%BF%E5%9D%91%E7%BB%8F%E9%AA%8C/</guid>
+        <description>&lt;img src="https://localfreedom.pages.dev/img/podman-3-logo-266w-253h.webp" alt="Featured image of post Podman教程2: 进阶实践——GPU透传、GUI、输入法与避坑经验" /&gt;&lt;h2 id=&#34;引言&#34;&gt;引言
+&lt;/h2&gt;&lt;p&gt;Podman和Windows桌面实在不搭，本篇基于Linux环境详解容器深入使用时的难点痛点，MacOS/WSL也可以参考。&lt;/p&gt;
+&lt;h2 id=&#34;nvidia-gpu-透传&#34;&gt;NVIDIA GPU 透传
+&lt;/h2&gt;&lt;p&gt;如今容器很重要的用处便是可控的使用各种AI产品，NVIDIA也积极支持GPU透传容器的驱动，甚至提供了离线本地仓库(然而博主并没能下载)，可以说在AI使用方面容器的体验远优于虚拟机。&lt;/p&gt;
+&lt;h3 id=&#34;驱动&#34;&gt;驱动
+&lt;/h3&gt;&lt;p&gt;参考&lt;a class=&#34;link&#34; href=&#34;https://docs.nvidia.com/datacenter/tesla/driver-installation-guide/latest/introduction.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;NVIDIA教程&lt;/a&gt;其中离线仓库的&lt;driver-version&gt;无法确定，这里以Debian/Ubuntu系为例介绍在线仓库使用及离线导入方法:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;安装驱动签名公钥
+&lt;ul&gt;
+&lt;li&gt;通过包安装可以随后更新
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;wget https://developer.download.nvidia.com/compute/cuda/repos/&amp;lt;distribution如debian13&amp;gt;/x86_64/cuda-keyring_1.1-1_all.deb
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo dpkg -i cuda-keyring_1.1-1_all.deb
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;更推荐手动下载复制
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;wget https://developer.download.nvidia.com/compute/cuda/repos/&amp;lt;distribution如debian13&amp;gt;/x86_64/cuda-archive-keyring.gpg
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo mv cuda-archive-keyring.gpg /usr/share/keyrings/cuda-archive-keyring.gpg
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;启用NVIDIA仓库
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;sudo echo &amp;quot;deb [signed-by=/usr/share/keyrings/cuda-archive-keyring.gpg] https://developer.download.nvidia.com/compute/cuda/repos/&amp;lt;distribution如debian13&amp;gt;/x86_64/ /&amp;quot; | tee /etc/apt/sources.list.d/cuda-&amp;lt;distribution如debian13&amp;gt;.list&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;安装开源驱动
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt update
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt -V install nvidia-open
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;sudo apt install nvidia-container-toolkit
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;离线环境只要去NVIDIA官网下载签名公钥和驱动包，手动复制公钥到&lt;code&gt;/usr/share/keyrings/&lt;/code&gt;在安装驱动包即可。&lt;/p&gt;
+&lt;h3 id=&#34;配置&#34;&gt;配置
+&lt;/h3&gt;&lt;ol&gt;
+&lt;li&gt;生成CDI设定
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;nvidia-ctk cdi generate&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;应用CDI设定
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;列出支持的GPU设备 &lt;code&gt;nvidia-ctk cdi list&lt;/code&gt; 如:
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;INFO[0000] Found 3 CDI devices
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;nvidia.com/gpu=0
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;nvidia.com/gpu=GPU-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;nvidia.com/gpu=all
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&#34;验证&#34;&gt;验证
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;podman run --rm --device=nvidia.com/gpu=all debian:13 nvidia-smi&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;如果容器中有 &lt;code&gt;nvidia-smi&lt;/code&gt; 指令并且可以执行说明 NVIDIA GPU 接入了容器。&lt;/li&gt;
+&lt;li&gt;如果 NVIDIA GPU 没有接入容器则不会有 &lt;code&gt;nvidia-smi&lt;/code&gt;,这和Image无关，是 &lt;code&gt;nvidia-container-toolkit&lt;/code&gt; 将 &lt;code&gt;nvidia-smi&lt;/code&gt; 等汇入容器的。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;更多细节: &lt;a class=&#34;link&#34; href=&#34;https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/cdi-support.html&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;NVIDIA CDI support docs&lt;/a&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;图形界面与输入法&#34;&gt;图形界面与输入法
+&lt;/h2&gt;&lt;p&gt;容器的终端接入类似SSH直接使用主机的输入法，这里介绍在容器中运行GUI应用并使用输入法。
+目前 Linux 桌面有老的 X11 和新的 Wayland 两种模式，其中容器支持图形介面和输入法的方式不同。&lt;/p&gt;
+&lt;h3 id=&#34;x11&#34;&gt;X11
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;GUI
+&lt;ul&gt;
+&lt;li&gt;有一个专门的镜像 &lt;code&gt;docker.io/fr3nd/xeyes&lt;/code&gt; 可以测试X11的GUI支持&lt;/li&gt;
+&lt;li&gt;基于X11设定的方法
+&lt;ul&gt;
+&lt;li&gt;在主机上允许 Podman 访问 X server: &lt;code&gt;xhost +&amp;quot;local:podman@&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;运行测试镜像验证，如果成功会看到一个眼睛的图像 &lt;code&gt;podman run -it -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix:ro --rm xeyes:latest&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;如果容器中非root账户无法运行GUI，则在容器中运行 &lt;code&gt;xhost + local:&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;基于Podman指令的方法
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;podman run -it -v $XAUTHORITY:$XAUTHORITY:ro -v /tmp/.X11-unix:/tmp/.X11-unix:ro --userns keep-id -e &amp;quot;DISPLAY&amp;quot; --rm --security-opt label=type:container_runtime_t xeyes:latest&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;看到眼睛介面就算成功了&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;输入法
+&lt;ul&gt;
+&lt;li&gt;导入各 GUI 框架的输入法参数
+&lt;ul&gt;
+&lt;li&gt;在容器运行指令中加入 &lt;code&gt;-e XMODIFIERS=&amp;quot;@im=fcitx&amp;quot; -e QT_IM_MODULE=&amp;quot;fcitx&amp;quot; -e GTK_IM_MODULE=&amp;quot;fcitx&amp;quot;&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;容器中安装配套元件
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;c1&#34;&gt;# 在容器内运行或build时完成&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;apt-get update &lt;span class=&#34;o&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; apt-get install -y libgtk-3-0 libdbus-glib-1-2 libx11-xcb1
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;apt install fcitx5
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;运行时挂载字体与 locale
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-sh&#34; data-lang=&#34;sh&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;docker run -it &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;-e DISPLAY &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;-v /tmp/.X11-unix:/tmp/.X11-unix:ro &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;-e &lt;span class=&#34;nv&#34;&gt;XMODIFIERS&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;@im=fcitx&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;-e &lt;span class=&#34;nv&#34;&gt;QT_IM_MODULE&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;fcitx&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;-e &lt;span class=&#34;nv&#34;&gt;GTK_IM_MODULE&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;fcitx&amp;#34;&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;-v /usr/share/fonts:/usr/share/fonts:ro &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;-v /usr/lib/locale:/usr/lib/locale:ro &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;-e LANG &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;-e LC_ALL &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;leesah/eclipse
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;另一种输入方法
+&lt;ul&gt;
+&lt;li&gt;export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/host/run/user/1000/bus &amp;amp;&amp;amp; notify-send &amp;ldquo;hello host&amp;rdquo;&lt;/li&gt;
+&lt;li&gt;把 session bus 挂载进去/用xdg-dbus-proxy代理进去就行了。&lt;/li&gt;
+&lt;li&gt;这样就可以从主机输入文字传到到容器中的GUI输入框了。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;wayland&#34;&gt;Wayland
+&lt;/h3&gt;&lt;ul&gt;
+&lt;li&gt;GUI
+&lt;ul&gt;
+&lt;li&gt;Wayland 和 X11 类似，传入环境变量和运行时即可，而且对主机输入法更友好（需要应用本身支持 Wayland）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;podman run -it &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;  -e &lt;span class=&#34;nv&#34;&gt;WAYLAND_DISPLAY&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;si&#34;&gt;${&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;WAYLAND_DISPLAY&lt;/span&gt;&lt;span class=&#34;si&#34;&gt;}&lt;/span&gt; &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;  -e &lt;span class=&#34;nv&#34;&gt;XDG_RUNTIME_DIR&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;/tmp &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;  -e &lt;span class=&#34;nv&#34;&gt;QT_QPA_PLATFORM&lt;/span&gt;&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;wayland &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;  -v &lt;span class=&#34;si&#34;&gt;${&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;XDG_RUNTIME_DIR&lt;/span&gt;&lt;span class=&#34;si&#34;&gt;}&lt;/span&gt;/&lt;span class=&#34;si&#34;&gt;${&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;WAYLAND_DISPLAY&lt;/span&gt;&lt;span class=&#34;si&#34;&gt;}&lt;/span&gt;:/tmp/&lt;span class=&#34;si&#34;&gt;${&lt;/span&gt;&lt;span class=&#34;nv&#34;&gt;WAYLAND_DISPLAY&lt;/span&gt;&lt;span class=&#34;si&#34;&gt;}&lt;/span&gt;:ro &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;  --name&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;&lt;span class=&#34;s2&#34;&gt;&amp;#34;Wayland&amp;#34;&lt;/span&gt; --rm &lt;span class=&#34;se&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;se&#34;&gt;&lt;/span&gt;  ImageName如debian WaylandApplication如firefox
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;/li&gt;
+&lt;li&gt;输入法
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;主机输入法&lt;/strong&gt;如上配置即可在 Wayland 应用中使用，但需要额外安装字体(如 &lt;code&gt;fonts-noto-cjk&lt;/code&gt;)才能正确显示中文。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;p&gt;参考:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://discussion.fedoraproject.org/t/how-to-run-a-gui-app-in-a-podman-container/72970&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Fedora discussion&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://unix.stackexchange.com/questions/330366/how-can-i-run-a-graphical-application-in-a-container-under-wayland&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;QT 应用需要补充环境变量&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/fcitx/fcitx5/discussions/990&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;fcitx5 discussion&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://containerization-automation.readthedocs.io/zh-cn/stable/source/docker/gui/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Docker GUI 最佳实践&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&#34;压减构建的-image-size&#34;&gt;压减构建的 Image Size
+&lt;/h2&gt;&lt;p&gt;涉及安装包复制解压等会产生大体积临时文件的操作，&lt;strong&gt;不要在最后构建阶段再删除中间文件&lt;/strong&gt;——那样做不会减小镜像体积。正确做法是使用中间阶段镜像缓存不必要的内容:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-dockerfile&#34; data-lang=&#34;dockerfile&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;k&#34;&gt;FROM&lt;/span&gt;&lt;span class=&#34;s&#34;&gt; 基础镜像:tag AS 阶段名如build-stage&lt;/span&gt;&lt;span class=&#34;err&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;err&#34;&gt;&lt;/span&gt;&lt;span class=&#34;c&#34;&gt;# ...&lt;/span&gt;&lt;span class=&#34;err&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;err&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;err&#34;&gt;&lt;/span&gt;&lt;span class=&#34;k&#34;&gt;FROM&lt;/span&gt;&lt;span class=&#34;s&#34;&gt; 基础镜像:tag&lt;/span&gt;&lt;span class=&#34;err&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;err&#34;&gt;&lt;/span&gt;&lt;span class=&#34;k&#34;&gt;COPY&lt;/span&gt; --from&lt;span class=&#34;o&#34;&gt;=&lt;/span&gt;阶段名如build-stage 阶段/镜像/路径 当前/镜像/路径&lt;span class=&#34;err&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;&lt;span class=&#34;err&#34;&gt;&lt;/span&gt;&lt;span class=&#34;c&#34;&gt;# ...&lt;/span&gt;&lt;span class=&#34;err&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;构建结果是最后一个 &lt;code&gt;FROM&lt;/code&gt; 产生的镜像，前面的中间阶段最终会被清除，有效保持镜像最小化。&lt;/p&gt;
+&lt;h2 id=&#34;查看镜像内部文件&#34;&gt;查看镜像内部文件
+&lt;/h2&gt;&lt;p&gt;可以先创建容器但不运行，再导出文件系统查看。&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;podman create 镜像名:tag	&lt;span class=&#34;c1&#34;&gt;# 得到容器ID&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;podman &lt;span class=&#34;nb&#34;&gt;export&lt;/span&gt; -o tmp.tar 容器ID
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;导出的 &lt;code&gt;tmp.tar&lt;/code&gt; 可以用任意压缩工具浏览和解压分析。&lt;/p&gt;
+&lt;h2 id=&#34;虚拟时间-libfaketime&#34;&gt;虚拟时间 libfaketime
+&lt;/h2&gt;&lt;p&gt;默认容器没有调整时间的权限。
+如果给了权限，容器内操作会连同主机时间一起调整。
+目前唯一可靠的方式是用 &lt;strong&gt;libfaketime&lt;/strong&gt; 通过拦截时间请求调用的方式仅修改容器内的时间。&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;在镜像或容器中安装 libfaketime&lt;/li&gt;
+&lt;li&gt;设置环境变量: &lt;code&gt;LD_PRELOAD=/usr/local/lib/faketime/libfaketime.so.1&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;运行时通过环境变量 FAKETIME 指定时间
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;FAKETIME=&amp;quot;@2026-03-21 12:34:56&amp;quot;&lt;/code&gt;——从 &lt;code&gt;2026-03-21 12:34:56&lt;/code&gt; 开始(时间会持续流动)&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;FAKETIME=&amp;quot;2026-03-21 12:34:56&amp;quot;&lt;/code&gt;——固定在该时刻不动&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2 id=&#34;避坑指南&#34;&gt;避坑指南
+&lt;/h2&gt;&lt;h3 id=&#34;网页无法搜索&#34;&gt;网页无法搜索
+&lt;/h3&gt;&lt;p&gt;访问 &lt;a class=&#34;link&#34; href=&#34;https://hub.docker.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;https://hub.docker.com&lt;/a&gt; 搜索不到东西，但命令行 pull 则都能正常完成。
+可能是 DockerHub 故障，也可能企业网络出口的问题。&lt;/p&gt;
+&lt;h3 id=&#34;迁移数据&#34;&gt;迁移数据
+&lt;/h3&gt;&lt;p&gt;直接复制，可能因路径过长而出错。
+建议用 &lt;code&gt;save/load&lt;/code&gt; 功能来迁移镜像和容器。
+用 &lt;code&gt;podman save -o all.tar&lt;/code&gt; / &lt;code&gt;podman load -i all.tar&lt;/code&gt; 可以把所有镜像导出到 tar 包再导入，适合跨机迁移。&lt;/p&gt;
+&lt;h3 id=&#34;compose-网卡离奇报错&#34;&gt;Compose 网卡离奇报错
+&lt;/h3&gt;&lt;p&gt;似乎 Compose 过程会按所在目录名称创建网卡。
+如果文件夹名称以 &lt;strong&gt;下划线&lt;code&gt;_&lt;/code&gt;&lt;/strong&gt; 开头，会报网卡名称占用错误。
+建议避免使用该命名。&lt;/p&gt;
+&lt;h3 id=&#34;容器行为异常&#34;&gt;容器行为异常
+&lt;/h3&gt;&lt;p&gt;llama.cpp 按照官方 docker 命令执行时，先是立即退出，后来变成无限换行。
+试试添加 &lt;code&gt;-it&lt;/code&gt; 参数。&lt;/p&gt;
+&lt;h2 id=&#34;总结&#34;&gt;总结
+&lt;/h2&gt;&lt;p&gt;本文详解了从 NVIDIA GPU 透传、图形界面与输入法、镜像构建技巧、时间调整等高阶用法和各类踩坑经验。希望能帮各位读者把 Podman 用得更顺手，实现局域自由，摆脱在线依赖。&lt;/p&gt;
+</description>
+        </item>
+        <item>
         <title>Podman教程1: 入门指南——安装、配置与基础使用</title>
         <link>https://localfreedom.pages.dev/p/podman%E6%95%99%E7%A8%8B1-%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97%E5%AE%89%E8%A3%85%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%9F%BA%E7%A1%80%E4%BD%BF%E7%94%A8/</link>
         <pubDate>Sun, 20 Dec 2026 08:21:06 +0000</pubDate>
